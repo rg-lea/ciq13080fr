@@ -111,13 +111,18 @@
   .choice--best[aria-checked=true] .choice__price{color:var(--gold);}
   .civ{grid-template-columns:repeat(3,1fr);margin-bottom:22px;}
   .civ .choice{justify-content:center;padding:16px 8px;font-weight:600;text-align:center;}
+  .civ.yn{grid-template-columns:repeat(2,1fr);}
+  .perks{list-style:none;margin:0 0 26px;padding:18px 20px;border-radius:14px;background:rgba(255,197,0,.12);border:1.5px solid rgba(173,137,1,.35);}
+  .perks li{position:relative;padding-left:26px;line-height:1.55;margin:0 0 8px;}
+  .perks li:last-child{margin-bottom:0;}
+  .perks li::before{content:"✓";position:absolute;left:0;top:0;color:var(--gold-dark);font-weight:800;}
 
   .field{margin-bottom:18px;}
   .field label{display:block;font-weight:600;font-size:.92rem;margin-bottom:8px;}
   .field input{width:100%;font:inherit;font-size:1.1rem;color:var(--navy);padding:16px 18px;border:1.5px solid var(--line);border-radius:12px;background:var(--white);transition:border-color .15s,box-shadow .15s;}
   .field input::placeholder{color:rgba(36,46,99,.38);}
   .field input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(36,46,99,.12);}
-  .field input#nom{text-transform:uppercase;}
+  .field input#nom,.field input#parrainNom{text-transform:uppercase;}
   .field input.bad{border-color:var(--err);}
   .field.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
   .chip{display:inline-flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:99px;padding:8px 16px;font-size:.92rem;font-weight:600;margin-bottom:22px;}
@@ -261,7 +266,42 @@
     <p class="error" id="err-adresse"></p>
   </section>
 
-  <!-- 6. Récapitulatif -->
+  <!-- 6. Parrain -->
+  <section class="step" data-id="parrain">
+    <div class="step__emoji">🤝</div>
+    <h2>Quelqu'un vous a-t-il parrainé(e) ?</h2>
+    <p class="step__sub">Un adhérent du CIQ Luynes en action vous a-t-il proposé de nous rejoindre ?</p>
+    <div class="choices civ yn" role="radiogroup" aria-label="Parrainé(e) par un adhérent">
+      <button type="button" class="choice" role="radio" aria-checked="false" data-parraine="oui">Oui</button>
+      <button type="button" class="choice" role="radio" aria-checked="false" data-parraine="non">Non</button>
+    </div>
+    <div class="extra" id="extra-parrain">
+      <p class="step__sub" style="margin-top:0">Indiquez le nom de votre parrain ou marraine.</p>
+      <div class="field"><label for="parrainPrenom">Son prénom</label><input id="parrainPrenom" autocomplete="off" placeholder="Ex. : Marie" maxlength="80"></div>
+      <div class="field"><label for="parrainNom">Son nom de famille</label><input id="parrainNom" autocomplete="off" placeholder="Ex. : Martin" maxlength="80"></div>
+    </div>
+    <p class="error" id="err-parrain"></p>
+  </section>
+
+  <!-- 7. Programme de parrainage -->
+  <section class="step" data-id="parrainage">
+    <div class="step__emoji">🎁</div>
+    <h2>Envie de parrainer à votre tour ?</h2>
+    <p class="step__sub">Plus nous sommes nombreux, plus la voix de Luynes porte. Avec notre programme de parrainage, faire adhérer vos proches peut vous valoir une année d'adhésion offerte.</p>
+    <ul class="perks">
+      <li>Parlez du CIQ à vos voisins, amis ou à votre famille.</li>
+      <li>Lors de leur adhésion, ils indiquent votre nom comme parrain.</li>
+      <li>Vous pouvez recevoir une année d'adhésion offerte : nous vous en préciserons les conditions par e-mail.</li>
+    </ul>
+    <p style="font-weight:600;margin:0 0 14px;">Souhaitez-vous participer au programme de parrainage ?</p>
+    <div class="choices civ yn" role="radiogroup" aria-label="Participation au programme de parrainage">
+      <button type="button" class="choice" role="radio" aria-checked="false" data-parrainage="oui">Oui, ça m'intéresse</button>
+      <button type="button" class="choice" role="radio" aria-checked="false" data-parrainage="non">Non merci</button>
+    </div>
+    <p class="error" id="err-parrainage"></p>
+  </section>
+
+  <!-- 8. Récapitulatif -->
   <section class="step" data-id="recap">
     <div class="step__emoji">✅</div>
     <h2>Tout est bon ?</h2>
@@ -309,9 +349,9 @@
   var FLOW_URL = "https://default403611541d9141c3b14ddd403256e1.be.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/13/workflows/f81b23661cd24f04a024b1ab21693609/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=8TqVaXKGT148YyPCGOMvmW1Vvs-auxGcZU-lY3FI5PA";
 
   var TARIFS = {"1an":{l:"1 an",p:"10 €"},"4ans":{l:"4 ans",p:"30 €"},"10ans":{l:"10 ans",p:"50 €"}};
-  var FLOW = ["tarif","identite","email","tel","adresse","recap"];
+  var FLOW = ["tarif","identite","email","tel","adresse","parrain","parrainage","recap"];
   var KEY = "ciq_adhesion_v1";
-  var S = {tarif:"",civilite:"",prenom:"",nom:"",email:"",email2:"",tel:"",tel2:"",adresse:null};
+  var S = {tarif:"",civilite:"",prenom:"",nom:"",email:"",email2:"",tel:"",tel2:"",adresse:null,parraine:"",parrainPrenom:"",parrainNom:"",parrainage:""};
   var cur = 0, busy = false;
   var $ = function(s,c){return (c||document).querySelector(s);};
   var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
@@ -349,6 +389,8 @@
     if(id==="email"){ if(!reMail.test(S.email.trim())) return "Cette adresse e-mail semble incorrecte."; if(S.email2.trim() && !reMail.test(S.email2.trim())) return "La seconde adresse e-mail semble incorrecte."; return ""; }
     if(id==="tel"){ if(!telOk(S.tel)) return "Saisissez un numéro valide (ex. 06 12 34 56 78)."; if(S.tel2.trim() && !telOk(S.tel2)) return "Le second numéro semble incorrect."; return ""; }
     if(id==="adresse") return S.adresse ? "" : "Sélectionnez une adresse dans la liste proposée.";
+    if(id==="parrain"){ if(!S.parraine) return "Indiquez si un adhérent vous a parrainé(e)."; if(S.parraine==="oui"){ if(!S.parrainPrenom.trim()) return "Indiquez le prénom de votre parrain ou marraine."; if(!S.parrainNom.trim()) return "Indiquez le nom de famille de votre parrain ou marraine."; } return ""; }
+    if(id==="parrainage") return S.parrainage ? "" : "Indiquez si le programme de parrainage vous intéresse.";
     return "";
   }
   function refresh(){ var id = FLOW[cur]; if(id) next.disabled = busy || !!problem(id); }
@@ -356,15 +398,20 @@
   /* tarif + civilité */
   $$("[data-tarif]").forEach(function(b){ b.onclick=function(){ S.tarif=b.dataset.tarif; sync(); }; });
   $$("[data-civ]").forEach(function(b){ b.onclick=function(){ S.civilite=b.dataset.civ; sync(); }; });
+  $$("[data-parraine]").forEach(function(b){ b.onclick=function(){ S.parraine=b.dataset.parraine; $("#err-parrain").textContent=""; sync(); if(S.parraine==="oui") setTimeout(function(){ $("#parrainPrenom").focus({preventScroll:true}); },60); }; });
+  $$("[data-parrainage]").forEach(function(b){ b.onclick=function(){ S.parrainage=b.dataset.parrainage; $("#err-parrainage").textContent=""; sync(); }; });
   function sync(){
     $$("[data-tarif]").forEach(function(b){ b.setAttribute("aria-checked", b.dataset.tarif===S.tarif); });
     $$("[data-civ]").forEach(function(b){ b.setAttribute("aria-checked", b.dataset.civ===S.civilite); });
+    $$("[data-parraine]").forEach(function(b){ b.setAttribute("aria-checked", b.dataset.parraine===S.parraine); });
+    $$("[data-parrainage]").forEach(function(b){ b.setAttribute("aria-checked", b.dataset.parrainage===S.parrainage); });
+    $("#extra-parrain").classList.toggle("open", S.parraine==="oui");
     refresh(); save();
   }
   /* champs texte */
-  ["prenom","nom","email","email2","tel","tel2"].forEach(function(k){
+  ["prenom","nom","email","email2","tel","tel2","parrainPrenom","parrainNom"].forEach(function(k){
     var i = $("#"+k); i.value = S[k]||"";
-    i.addEventListener("input",function(){ if(k==="nom"){ var c=i.selectionStart; i.value=i.value.toUpperCase(); try{i.setSelectionRange(c,c);}catch(e){} } S[k]=i.value; i.classList.remove("bad"); $("#err-"+FLOW[cur]).textContent=""; refresh(); save(); });
+    i.addEventListener("input",function(){ if(k==="nom"||k==="parrainNom"){ var c=i.selectionStart; i.value=i.value.toUpperCase(); try{i.setSelectionRange(c,c);}catch(e){} } S[k]=i.value; i.classList.remove("bad"); $("#err-"+FLOW[cur]).textContent=""; refresh(); save(); });
   });
   $$("[data-extra]").forEach(function(b){ b.onclick=function(){ $("#"+b.dataset.extra).classList.add("open"); b.style.display="none"; var f=$("input",$("#"+b.dataset.extra)); f.focus(); }; });
   if(S.email2){ $("#extra-email").classList.add("open"); $('[data-extra="extra-email"]').style.display="none"; }
@@ -406,6 +453,8 @@
     if(S.email2.trim()) rows.push(["Autre e-mail","email",S.email2.trim()]);
     rows.push(["Téléphone","tel",fmtTel(S.tel)]); if(S.tel2.trim()) rows.push(["Autre numéro","tel",fmtTel(S.tel2)]);
     rows.push(["Adresse","adresse",S.adresse.label]);
+    rows.push(["Parrainé(e) par","parrain",S.parraine==="oui" ? S.parrainPrenom.trim()+" "+S.parrainNom.trim().toUpperCase() : "Non"]);
+    rows.push(["Programme de parrainage","parrainage",S.parrainage==="oui" ? "Intéressé(e)" : "Non merci"]);
     rows.forEach(function(x){
       var d=document.createElement("div"); d.className="recap__row";
       d.innerHTML='<span class="recap__k"></span><span class="recap__v"><span></span><button type="button" class="recap__edit">Modifier</button></span>';
@@ -432,7 +481,7 @@
     return fetch(FLOW_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(payload)})
       .then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ j._status=r.status; return j; }); });
   }
-  function payload(){ return {action:"commande",tarif:S.tarif,civilite:S.civilite,prenom:S.prenom.trim(),nom:S.nom.trim().toUpperCase(),email:S.email.trim(),email2:S.email2.trim(),tel:fmtTel(S.tel),tel2:S.tel2.trim()?fmtTel(S.tel2):"",adresse:S.adresse}; }
+  function payload(){ return {action:"commande",tarif:S.tarif,civilite:S.civilite,prenom:S.prenom.trim(),nom:S.nom.trim().toUpperCase(),email:S.email.trim(),email2:S.email2.trim(),tel:fmtTel(S.tel),tel2:S.tel2.trim()?fmtTel(S.tel2):"",adresse:S.adresse,parraine:S.parraine,parrainPrenom:S.parraine==="oui"?S.parrainPrenom.trim():"",parrainNom:S.parraine==="oui"?S.parrainNom.trim().toUpperCase():"",parrainage:S.parrainage}; }
   function pay(){
     var e=$("#err-recap"); e.textContent="";
     if(FLOW_URL.indexOf("http")!==0){ e.textContent="Le paiement n'est pas encore configuré (URL du flux manquante)."; return; }
@@ -450,7 +499,7 @@
 
   /* retour de HelloAsso */
   var q = new URLSearchParams(location.search), type = q.get("type"), cid = q.get("checkoutIntentId");
-  $("#retry").onclick=function(){ if(S.adresse&&S.tarif&&S.email){ buildRecap(); show("recap"); } else show("tarif"); };
+  $("#retry").onclick=function(){ if(S.adresse&&S.tarif&&S.email&&!problem("parrain")&&!problem("parrainage")){ buildRecap(); show("recap"); } else show("tarif"); };
   function init(){
     if(type==="return" && cid){
       if(q.get("code") && q.get("code")!=="succeeded"){ cleanUrl(); return show("cancel"); }
