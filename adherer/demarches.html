@@ -145,6 +145,9 @@
   .depot__k{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-dark);margin:0 0 6px;}
   .depot__v{font-size:1.08rem;font-weight:700;line-height:1.5;margin:0;}
   .depot + .depot{margin-top:-4px;}
+  .sugg{margin:8px 0 0;font-size:.92rem;color:var(--navy);}
+  .sugg[hidden]{display:none;}
+  .sugg button{all:unset;cursor:pointer;color:var(--gold-dark);font-weight:700;text-decoration:underline;}
   .perks li::before{content:"✓";position:absolute;left:0;top:0;color:var(--gold-dark);font-weight:800;}
 
   .field{margin-bottom:18px;}
@@ -266,9 +269,9 @@
     <div class="step__emoji">✉️</div>
     <h2>Votre adresse e-mail</h2>
     <p class="step__sub">Vous y recevrez la confirmation de votre adhésion.</p>
-    <div class="field"><label for="email">Adresse e-mail</label><input id="email" type="email" inputmode="email" autocomplete="email" placeholder="prenom.nom@exemple.fr" maxlength="120"></div>
+    <div class="field"><label for="email">Adresse e-mail</label><input id="email" type="email" inputmode="email" autocomplete="email" placeholder="prenom.nom@exemple.fr" maxlength="120"><p class="sugg" id="sugg-email" hidden></p></div>
     <button type="button" class="addlink" data-extra="extra-email">＋ Ajouter une autre adresse e-mail (conjoint…)</button>
-    <div class="extra" id="extra-email"><div class="field"><label for="email2">Seconde adresse e-mail</label><input id="email2" type="email" inputmode="email" placeholder="conjoint@exemple.fr" maxlength="120"></div></div>
+    <div class="extra" id="extra-email"><div class="field"><label for="email2">Seconde adresse e-mail</label><input id="email2" type="email" inputmode="email" placeholder="conjoint@exemple.fr" maxlength="120"><p class="sugg" id="sugg-email2" hidden></p></div></div>
     <p class="error" id="err-email"></p>
   </section>
 
@@ -486,6 +489,27 @@
     var i = $("#"+k); i.value = S[k]||"";
     i.addEventListener("input",function(){ if(k==="nom"||k==="parrainNom"){ var c=i.selectionStart; i.value=i.value.toUpperCase(); try{i.setSelectionRange(c,c);}catch(e){} } S[k]=i.value; i.classList.remove("bad"); $("#err-"+FLOW[cur]).textContent=""; refresh(); save(); });
   });
+  /* fautes de frappe courantes dans le domaine de l'adresse e-mail (suggestion, non bloquant) */
+  var DOMAINES = ["gmail.com","hotmail.fr","hotmail.com","outlook.fr","outlook.com","live.fr","yahoo.fr","yahoo.com","orange.fr","wanadoo.fr","free.fr","sfr.fr","neuf.fr","laposte.net","icloud.com","me.com","bbox.fr","aol.com","gmx.fr","protonmail.com","proton.me"];
+  function dist(a,b){ var m=[],i,j; for(i=0;i<=a.length;i++){m[i]=[i];} for(j=0;j<=b.length;j++){m[0][j]=j;}
+    for(i=1;i<=a.length;i++) for(j=1;j<=b.length;j++) m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+    return m[a.length][b.length]; }
+  function suggestion(v){
+    var t=v.trim().toLowerCase(), k=t.lastIndexOf("@"); if(k<1) return "";
+    var dom=t.slice(k+1); if(!dom || DOMAINES.indexOf(dom)>=0) return "";
+    var best="", bd=3; DOMAINES.forEach(function(x){ var dd=dist(dom,x); if(dd<bd){bd=dd;best=x;} });
+    if(!best && !/\.[a-z]{2,}$/.test(dom)){ var base=dom.replace(/\.+$/,""); DOMAINES.forEach(function(x){ if(!best && x.split(".")[0]===base) best=x; }); }
+    return best ? t.slice(0,k+1)+best : "";
+  }
+  ["email","email2"].forEach(function(k){
+    var i=$("#"+k), box=$("#sugg-"+k);
+    function check(){ var s=suggestion(i.value); if(!s){ box.hidden=true; box.innerHTML=""; return; }
+      box.innerHTML='Vouliez-vous dire <strong></strong> ? <button type="button">Corriger</button>';
+      box.firstElementChild.textContent=s;
+      box.lastElementChild.onclick=function(){ i.value=s; S[k]=s; save(); box.hidden=true; refresh(); i.focus(); };
+      box.hidden=false; }
+    i.addEventListener("blur",check); i.addEventListener("input",function(){ if(!box.hidden) check(); });
+  });
   $$("[data-extra]").forEach(function(b){ b.onclick=function(){ $("#"+b.dataset.extra).classList.add("open"); b.style.display="none"; var f=$("input",$("#"+b.dataset.extra)); f.focus(); }; });
   if(S.email2){ $("#extra-email").classList.add("open"); $('[data-extra="extra-email"]').style.display="none"; }
   if(S.tel2){ $("#extra-tel").classList.add("open"); $('[data-extra="extra-tel"]').style.display="none"; }
@@ -598,7 +622,7 @@
       $("#done-h").textContent="Adhésion enregistrée !";
       $("#done-txt").textContent = (j.envoye
         ? "Un e-mail récapitulatif vient d'être envoyé à "+(j.mail||"votre adresse")+". "
-        : "Votre demande est bien enregistrée, mais l'e-mail récapitulatif n'a pas pu partir : merci de nous le signaler à ciq@13080.fr. ")
+        : "Votre demande est bien enregistrée, mais l'e-mail récapitulatif n'a pas pu être envoyé à "+(j.mail||"votre adresse")+" : elle est peut-être erronée. Pas d'inquiétude, le CIQ a bien reçu votre demande et vous recontactera. ")
         + "N'oubliez pas de déposer "+(esp ? montant+" en espèces, en précisant bien votre nom," : "votre chèque de "+montant)
         + " au siège du CIQ : 9 Allée de Lodena, Luynes, 13080 Aix-en-Provence. Votre adhésion sera validée dès réception.";
       showShare(lien); show("done");
@@ -647,7 +671,7 @@
       post(body).then(function(j){
         cleanUrl();
         if(j.envoye){ try{localStorage.setItem(doneKey,lien||"1"); localStorage.removeItem(KEY);}catch(e){} showShare(lien); $("#done-txt").textContent="Votre paiement est confirmé et un e-mail de confirmation vient d'être envoyé à "+(j.mail||"votre adresse")+". Votre dossier va être traité par notre équipe : vous serez informé(e) par e-mail dès qu'il sera traité ou mis à jour."; show("done"); }
-        else if(j.paye){ showShare(lien); $("#done-txt").textContent="Votre paiement est bien confirmé. L'e-mail de confirmation n'a pas pu être envoyé : pas d'inquiétude, nous vous contactons rapidement (ciq@13080.fr)."; show("done"); }
+        else if(j.paye){ showShare(lien); $("#done-txt").textContent="Votre paiement est bien confirmé. L'e-mail de confirmation n'a pas pu être envoyé à "+(j.mail||"votre adresse")+" : elle est peut-être erronée. Pas d'inquiétude, le CIQ a bien reçu votre adhésion et vous recontactera rapidement."; show("done"); }
         else { $("#cancel-h").textContent="Paiement non constaté"; $("#cancel-txt").textContent="Nous n'avons pas pu constater votre paiement. S'il a été débité, contactez-nous : ciq@13080.fr."; show("cancel"); }
       }).catch(function(){
         cleanUrl();
