@@ -6,6 +6,16 @@
 <title>Régler ma cotisation - CIQ Luynes en action | ciq.13080.fr</title>
 <link rel="icon" href="https://actus.13080.fr/wp-content/uploads/2026/08/CIQ-LEA-Logo-carre-bleu.png">
 
+<!-- Confidentialité : lit les paramètres de l'adresse (lien de parrainage, retour de paiement)
+     puis les efface AVANT le chargement des outils de mesure d'audience ci-dessous. -->
+<script>
+(function(){
+  var l = window.location;
+  window.CIQ_PARAMS = { search: l.search || "", hash: l.hash || "" };
+  if(l.search || l.hash){ try{ history.replaceState(null, "", l.pathname); }catch(e){} }
+})();
+</script>
+
 <!-- Matomo -->
 <script>
   var _paq = window._paq = window._paq || [];
@@ -115,6 +125,26 @@
   .perks{list-style:none;margin:0 0 26px;padding:18px 20px;border-radius:14px;background:rgba(255,197,0,.12);border:1.5px solid rgba(173,137,1,.35);}
   .perks li{position:relative;padding-left:26px;line-height:1.55;margin:0 0 8px;}
   .perks li:last-child{margin-bottom:0;}
+  .invite{display:flex;align-items:center;gap:10px;background:rgba(255,197,0,.14);border:1.5px solid rgba(173,137,1,.35);border-radius:12px;padding:12px 16px;margin:0 0 22px;font-weight:600;}
+  .invite[hidden]{display:none;}
+  .share{text-align:left;margin:4px 0 28px;padding:22px 22px 18px;border-radius:14px;background:rgba(255,197,0,.12);border:1.5px solid rgba(173,137,1,.35);}
+  .share[hidden]{display:none;}
+  .share h3{font-size:1.25rem;font-weight:800;margin:0 0 6px;}
+  .share p{color:var(--muted);line-height:1.55;margin:0 0 16px;}
+  .share__link{display:flex;gap:8px;margin-bottom:14px;}
+  .share__link input{flex:1;min-width:0;font:inherit;font-size:.9rem;color:var(--navy);padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--white);}
+  .share__copy{all:unset;cursor:pointer;padding:12px 16px;border-radius:10px;background:var(--navy);color:var(--white);font-weight:700;font-size:.9rem;white-space:nowrap;}
+  .share__btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .share__btns a{white-space:nowrap;display:flex;justify-content:center;align-items:center;gap:6px;padding:12px 8px;border:1.5px solid var(--line);border-radius:10px;background:var(--white);color:var(--navy);font-weight:600;font-size:.92rem;text-decoration:none;}
+  .share__btns a:hover{border-color:var(--navy);}
+  .share__native{width:100%;margin-bottom:12px;}
+  .share__native[hidden]{display:none;}
+  .pay .choice__ico{font-size:1.6rem;line-height:1;}
+  .pay .choice{justify-content:flex-start;}
+  .depot{border:1.5px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:18px;}
+  .depot__k{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-dark);margin:0 0 6px;}
+  .depot__v{font-size:1.08rem;font-weight:700;line-height:1.5;margin:0;}
+  .depot + .depot{margin-top:-4px;}
   .perks li::before{content:"✓";position:absolute;left:0;top:0;color:var(--gold-dark);font-weight:800;}
 
   .field{margin-bottom:18px;}
@@ -204,6 +234,7 @@
 
   <!-- 1. Formule -->
   <section class="step" data-id="tarif">
+    <p class="invite" id="invite" hidden><span>🤝</span><span id="invite-txt"></span></p>
     <span class="eyebrow">Adhésion particuliers</span>
     <h1>💪 Choisissez votre cotisation</h1>
     <p class="step__sub">Plus l'engagement est long, plus le tarif annuel est avantageux. Aucune subvention : chaque adhésion compte.</p>
@@ -305,18 +336,55 @@
   <section class="step" data-id="recap">
     <div class="step__emoji">✅</div>
     <h2>Tout est bon ?</h2>
-    <p class="step__sub">Vérifiez vos informations avant de passer au paiement sécurisé.</p>
+    <p class="step__sub">Vérifiez vos informations avant de choisir votre mode de règlement.</p>
     <div class="recap" id="recap"></div>
     <div class="total"><span>Total à régler</span><strong id="total"></strong></div>
-    <p class="legal">Paiement 100 % sécurisé par HelloAsso (carte bancaire, Apple Pay…). Vous recevrez un e-mail de confirmation avec ces informations. Pour un règlement par chèque ou en espèces, <a href="https://ciq.13080.fr/contact">contactez-nous</a>.</p>
+    <p class="legal">Vous pourrez régler par carte bancaire, en espèces ou par chèque à l'étape suivante.</p>
     <p class="error" id="err-recap"></p>
+  </section>
+
+  <!-- 9. Mode de règlement -->
+  <section class="step" data-id="reglement">
+    <div class="step__emoji">💰</div>
+    <h2>Comment souhaitez-vous régler ?</h2>
+    <p class="step__sub">Montant de votre cotisation : <strong id="reg-total"></strong></p>
+    <div class="choices pay" role="radiogroup" aria-label="Mode de règlement">
+      <button type="button" class="choice" role="radio" aria-checked="false" data-reglement="cb"><span class="choice__ico">💳</span><span class="choice__txt"><strong>Carte bancaire</strong><span>Paiement en ligne 100 % sécurisé par HelloAsso</span></span></button>
+      <button type="button" class="choice" role="radio" aria-checked="false" data-reglement="especes"><span class="choice__ico">💶</span><span class="choice__txt"><strong>Espèces</strong><span>À déposer au siège du CIQ</span></span></button>
+      <button type="button" class="choice" role="radio" aria-checked="false" data-reglement="cheque"><span class="choice__ico">🧾</span><span class="choice__txt"><strong>Chèque bancaire</strong><span>À déposer au siège du CIQ</span></span></button>
+    </div>
+    <p class="error" id="err-reglement"></p>
+  </section>
+
+  <!-- 10. Dépôt espèces / chèque -->
+  <section class="step" data-id="depot">
+    <div class="step__emoji">📬</div>
+    <h2 id="depot-h"></h2>
+    <p class="step__sub" id="depot-txt"></p>
+    <div class="depot"><p class="depot__k">Montant</p><p class="depot__v" id="depot-montant"></p></div>
+    <div class="depot"><p class="depot__k">Où le déposer</p><p class="depot__v">Siège du CIQ Luynes en action<br>9 Allée de Lodena, Luynes<br>13080 Aix-en-Provence</p></div>
+    <div class="depot" id="depot-nom-box"><p class="depot__k">Nom à indiquer</p><p class="depot__v" id="depot-nom"></p></div>
+    <p class="legal">Votre adhésion sera validée dès réception de votre règlement. En validant, vous recevez tout de suite un e-mail récapitulatif avec ces informations.</p>
+    <p class="error" id="err-depot"></p>
   </section>
 
   <!-- Retour paiement -->
   <section class="step center" data-id="wait"><div class="spinner"></div><h2>Un instant…</h2><p class="step__sub" id="wait-txt">Nous finalisons votre adhésion.</p></section>
   <section class="step center" data-id="done">
-    <div class="step__emoji">🎉</div><h2>Merci pour votre adhésion !</h2>
+    <div class="step__emoji" id="done-emoji">🎉</div><h2 id="done-h">Merci pour votre adhésion !</h2>
     <p class="step__sub" id="done-txt">Votre paiement est confirmé et un e-mail de confirmation vient de vous être envoyé. Votre dossier va être traité par notre équipe : vous serez informé(e) par e-mail dès qu'il sera traité ou mis à jour.</p>
+    <div class="share" id="share" hidden>
+      <span class="eyebrow">Programme de parrainage</span>
+      <h3>🎁 Partagez votre lien de parrainage</h3>
+      <p>Envoyez-le à vos voisins, amis ou à votre famille : s'ils adhèrent avec ce lien, votre nom sera déjà indiqué comme parrain.</p>
+      <button type="button" class="btn btn--next share__native" id="share-native" hidden>Partager mon lien</button>
+      <div class="share__link"><input id="share-url" readonly aria-label="Votre lien de parrainage"><button type="button" class="share__copy" id="share-copy">Copier</button></div>
+      <div class="share__btns">
+        <a id="share-mail" href="#">✉️ E-mail</a>
+        <a id="share-sms" href="#">💬 SMS</a>
+        <a id="share-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
     <a class="btn btn--next" href="https://ciq.13080.fr" style="display:flex">Retour à l'accueil</a>
   </section>
   <section class="step center" data-id="cancel">
@@ -349,9 +417,9 @@
   var FLOW_URL = "https://default403611541d9141c3b14ddd403256e1.be.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/13/workflows/f81b23661cd24f04a024b1ab21693609/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=8TqVaXKGT148YyPCGOMvmW1Vvs-auxGcZU-lY3FI5PA";
 
   var TARIFS = {"1an":{l:"1 an",p:"10 €"},"4ans":{l:"4 ans",p:"30 €"},"10ans":{l:"10 ans",p:"50 €"}};
-  var FLOW = ["tarif","identite","email","tel","adresse","parrain","parrainage","recap"];
+  var FLOW = ["tarif","identite","email","tel","adresse","parrain","parrainage","recap","reglement","depot"];
   var KEY = "ciq_adhesion_v1";
-  var S = {tarif:"",civilite:"",prenom:"",nom:"",email:"",email2:"",tel:"",tel2:"",adresse:null,parraine:"",parrainPrenom:"",parrainNom:"",parrainage:""};
+  var S = {tarif:"",civilite:"",prenom:"",nom:"",email:"",email2:"",tel:"",tel2:"",adresse:null,parraine:"",parrainPrenom:"",parrainNom:"",parrainage:"",reglement:""};
   var cur = 0, busy = false;
   var $ = function(s,c){return (c||document).querySelector(s);};
   var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
@@ -371,7 +439,9 @@
     pg.style.display = i<0 ? "none" : "flex";
     $("#nav").style.display = i<0 ? "none" : "flex";
     prev.hidden = i<=0;
-    next.textContent = id==="recap" ? "Payer " + TARIFS[S.tarif].p + " 🔒" : "Continuer";
+    if(id==="reglement") $("#reg-total").textContent = TARIFS[S.tarif].p+" ("+TARIFS[S.tarif].l+")";
+    if(id==="depot") buildDepot();
+    label();
     if(id==="identite") $("#chip-txt").textContent = "Cotisation : "+TARIFS[S.tarif].l+" · "+TARIFS[S.tarif].p;
     refresh();
     var f = $("input:not([type=hidden])", el); if(f && i>=0 && id!=="tarif" && id!=="recap") setTimeout(function(){f.focus({preventScroll:true});},60);
@@ -391,6 +461,7 @@
     if(id==="adresse") return S.adresse ? "" : "Sélectionnez une adresse dans la liste proposée.";
     if(id==="parrain"){ if(!S.parraine) return "Indiquez si un adhérent vous a parrainé(e)."; if(S.parraine==="oui"){ if(!S.parrainPrenom.trim()) return "Indiquez le prénom de votre parrain ou marraine."; if(!S.parrainNom.trim()) return "Indiquez le nom de famille de votre parrain ou marraine."; } return ""; }
     if(id==="parrainage") return S.parrainage ? "" : "Indiquez si le programme de parrainage vous intéresse.";
+    if(id==="reglement") return S.reglement ? "" : "Choisissez votre mode de règlement.";
     return "";
   }
   function refresh(){ var id = FLOW[cur]; if(id) next.disabled = busy || !!problem(id); }
@@ -400,11 +471,13 @@
   $$("[data-civ]").forEach(function(b){ b.onclick=function(){ S.civilite=b.dataset.civ; sync(); }; });
   $$("[data-parraine]").forEach(function(b){ b.onclick=function(){ S.parraine=b.dataset.parraine; $("#err-parrain").textContent=""; sync(); if(S.parraine==="oui") setTimeout(function(){ $("#parrainPrenom").focus({preventScroll:true}); },60); }; });
   $$("[data-parrainage]").forEach(function(b){ b.onclick=function(){ S.parrainage=b.dataset.parrainage; $("#err-parrainage").textContent=""; sync(); }; });
+  $$("[data-reglement]").forEach(function(b){ b.onclick=function(){ S.reglement=b.dataset.reglement; $("#err-reglement").textContent=""; sync(); label(); }; });
   function sync(){
     $$("[data-tarif]").forEach(function(b){ b.setAttribute("aria-checked", b.dataset.tarif===S.tarif); });
     $$("[data-civ]").forEach(function(b){ b.setAttribute("aria-checked", b.dataset.civ===S.civilite); });
     $$("[data-parraine]").forEach(function(b){ b.setAttribute("aria-checked", b.dataset.parraine===S.parraine); });
     $$("[data-parrainage]").forEach(function(b){ b.setAttribute("aria-checked", b.dataset.parrainage===S.parrainage); });
+    $$("[data-reglement]").forEach(function(b){ b.setAttribute("aria-checked", b.dataset.reglement===S.reglement); });
     $("#extra-parrain").classList.toggle("open", S.parraine==="oui");
     refresh(); save();
   }
@@ -470,8 +543,27 @@
     var id = FLOW[cur]; if(!id || busy) return;
     var p = problem(id);
     if(p){ var e=$("#err-"+id); if(e) e.textContent=p; return; }
-    if(id==="recap") return pay();
+    if(id==="reglement" && S.reglement==="cb") return pay();
+    if(id==="depot") return deposer();
     var nx = FLOW[cur+1]; if(nx==="recap") buildRecap(); show(nx);
+  }
+  /* libellé du bouton principal selon l'écran */
+  function label(){
+    var id = FLOW[cur]; if(!id || busy) return;
+    if(id==="reglement" && S.reglement==="cb") next.textContent = "Payer "+TARIFS[S.tarif].p+" 🔒";
+    else if(id==="depot") next.textContent = "Valider mon adhésion";
+    else next.textContent = "Continuer";
+  }
+  /* écran de dépôt espèces / chèque */
+  function buildDepot(){
+    var esp = S.reglement==="especes", nom = S.prenom.trim()+" "+S.nom.trim().toUpperCase();
+    $("#depot-h").textContent = esp ? "Déposez votre règlement en espèces" : "Déposez votre chèque";
+    $("#depot-txt").textContent = esp
+      ? "Déposez le montant de votre cotisation en espèces au siège du CIQ Luynes en action, en précisant bien votre nom."
+      : "Déposez votre chèque bancaire au siège du CIQ Luynes en action.";
+    $("#depot-montant").textContent = TARIFS[S.tarif].p+(esp?" en espèces":" par chèque");
+    $("#depot-nom").textContent = nom;
+    $("#depot-nom-box").style.display = esp ? "" : "none";
   }
   next.onclick = go; prev.onclick = function(){ if(cur>0) show(FLOW[cur-1],true); };
   document.addEventListener("keydown",function(e){ if(e.key==="Enter" && e.target.tagName==="INPUT" && e.target.id!=="adr"){ e.preventDefault(); go(); } });
@@ -481,9 +573,9 @@
     return fetch(FLOW_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(payload)})
       .then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ j._status=r.status; return j; }); });
   }
-  function payload(){ return {action:"commande",tarif:S.tarif,civilite:S.civilite,prenom:S.prenom.trim(),nom:S.nom.trim().toUpperCase(),email:S.email.trim(),email2:S.email2.trim(),tel:fmtTel(S.tel),tel2:S.tel2.trim()?fmtTel(S.tel2):"",adresse:S.adresse,parraine:S.parraine,parrainPrenom:S.parraine==="oui"?S.parrainPrenom.trim():"",parrainNom:S.parraine==="oui"?S.parrainNom.trim().toUpperCase():"",parrainage:S.parrainage}; }
+  function payload(){ return {action:"commande",reglement:S.reglement||"cb",tarif:S.tarif,civilite:S.civilite,prenom:S.prenom.trim(),nom:S.nom.trim().toUpperCase(),email:S.email.trim(),email2:S.email2.trim(),tel:fmtTel(S.tel),tel2:S.tel2.trim()?fmtTel(S.tel2):"",adresse:S.adresse,parraine:S.parraine,parrainPrenom:S.parraine==="oui"?S.parrainPrenom.trim():"",parrainNom:S.parraine==="oui"?S.parrainNom.trim().toUpperCase():"",parrainage:S.parrainage}; }
   function pay(){
-    var e=$("#err-recap"); e.textContent="";
+    var e=$("#err-reglement"); e.textContent="";
     if(FLOW_URL.indexOf("http")!==0){ e.textContent="Le paiement n'est pas encore configuré (URL du flux manquante)."; return; }
     busy=true; next.disabled=true; next.textContent="Redirection vers HelloAsso…"; save();
     post(payload()).then(function(j){
@@ -491,26 +583,71 @@
       throw new Error("no url");
     }).catch(function(){ busy=false; next.disabled=false; next.textContent="Payer "+TARIFS[S.tarif].p+" 🔒"; e.textContent="Impossible de lancer le paiement pour le moment. Réessayez ou contactez ciq@13080.fr."; });
   }
+  /* espèces / chèque : enregistrement + e-mail récapitulatif */
+  function deposer(){
+    var e=$("#err-depot"); e.textContent="";
+    if(FLOW_URL.indexOf("http")!==0){ e.textContent="L'enregistrement n'est pas encore configuré (URL du flux manquante)."; return; }
+    busy=true; next.disabled=true; next.textContent="Enregistrement…"; save();
+    var lien = (S.parrainage==="oui" && S.prenom.trim() && S.nom.trim()) ? parrainLink() : "";
+    var esp = S.reglement==="especes", montant = TARIFS[S.tarif].p;
+    post(payload()).then(function(j){
+      if(j._status!==200 || !j.enregistre) throw new Error("ko");
+      try{ localStorage.removeItem(KEY); }catch(x){}
+      busy=false;
+      $("#done-emoji").textContent="📝";
+      $("#done-h").textContent="Adhésion enregistrée !";
+      $("#done-txt").textContent = (j.envoye
+        ? "Un e-mail récapitulatif vient d'être envoyé à "+(j.mail||"votre adresse")+". "
+        : "Votre demande est bien enregistrée, mais l'e-mail récapitulatif n'a pas pu partir : merci de nous le signaler à ciq@13080.fr. ")
+        + "N'oubliez pas de déposer "+(esp ? montant+" en espèces, en précisant bien votre nom," : "votre chèque de "+montant)
+        + " au siège du CIQ : 9 Allée de Lodena, Luynes, 13080 Aix-en-Provence. Votre adhésion sera validée dès réception.";
+      showShare(lien); show("done");
+    }).catch(function(){ busy=false; next.disabled=false; label(); e.textContent="Impossible d'enregistrer votre adhésion pour le moment. Réessayez ou contactez ciq@13080.fr."; });
+  }
 
   $("#chip-edit").onclick=function(){ show("tarif",true); };
+
+  /* lien de parrainage */
+  var PAGE_URL = "https://ciq.13080.fr/adherer/demarches";
+  /* le nom est placé après « # » : cette partie de l'adresse n'est jamais envoyée à un serveur */
+  function parrainLink(){ return PAGE_URL+"#parrain_prenom="+encodeURIComponent(S.prenom.trim())+"&parrain_nom="+encodeURIComponent(S.nom.trim().toUpperCase()); }
+  function showShare(url){
+    if(!url || url.indexOf("http")!==0) return;
+    var msg = "J'ai adhéré au CIQ Luynes en action, l'association qui porte la voix des habitants de Luynes. Rejoignez-nous vous aussi avec mon lien de parrainage : ";
+    $("#share-url").value = url;
+    $("#share-mail").href = "mailto:?subject="+encodeURIComponent("Rejoignez le CIQ Luynes en action")+"&body="+encodeURIComponent(msg+url);
+    $("#share-sms").href = "sms:?&body="+encodeURIComponent(msg+url);
+    $("#share-wa").href = "https://wa.me/?text="+encodeURIComponent(msg+url);
+    var nat = $("#share-native");
+    if(navigator.share){ nat.hidden=false; nat.onclick=function(){ navigator.share({title:"CIQ Luynes en action",text:msg,url:url}).catch(function(){}); }; }
+    $("#share-copy").onclick=function(){
+      var b=this, done=function(){ b.textContent="Copié ✓"; setTimeout(function(){b.textContent="Copier";},2000); };
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done,function(){ $("#share-url").select(); }); }
+      else { $("#share-url").select(); try{ document.execCommand("copy"); done(); }catch(e){} }
+    };
+    $("#share").hidden = false;
+  }
 
   /* nettoyage de l'URL : retire les paramètres une fois lus */
   function cleanUrl(){ try{ history.replaceState(null,"",location.pathname); }catch(e){} }
 
   /* retour de HelloAsso */
-  var q = new URLSearchParams(location.search), type = q.get("type"), cid = q.get("checkoutIntentId");
+  var P0 = window.CIQ_PARAMS || {search:location.search, hash:location.hash};
+  var q = new URLSearchParams(P0.search), h = new URLSearchParams((P0.hash||"").replace(/^#/,""));
+  var type = q.get("type"), cid = q.get("checkoutIntentId");
   $("#retry").onclick=function(){ if(S.adresse&&S.tarif&&S.email&&!problem("parrain")&&!problem("parrainage")){ buildRecap(); show("recap"); } else show("tarif"); };
   function init(){
     if(type==="return" && cid){
       if(q.get("code") && q.get("code")!=="succeeded"){ cleanUrl(); return show("cancel"); }
       var doneKey = "ciq_done_"+cid, already=false; try{already=localStorage.getItem(doneKey);}catch(e){}
-      if(already){ cleanUrl(); return show("done"); }
+      if(already){ cleanUrl(); showShare(already); return show("done"); }
       show("wait");
       var body = Object.assign(payload(),{action:"confirmer",checkoutIntentId:cid});
+      var lien = (S.parrainage==="oui" && S.prenom.trim() && S.nom.trim()) ? parrainLink() : "";
       post(body).then(function(j){
         cleanUrl();
-        if(j.envoye){ try{localStorage.setItem(doneKey,"1"); localStorage.removeItem(KEY);}catch(e){} $("#done-txt").textContent="Votre paiement est confirmé et un e-mail de confirmation vient d'être envoyé à "+(j.mail||"votre adresse")+". Votre dossier va être traité par notre équipe : vous serez informé(e) par e-mail dès qu'il sera traité ou mis à jour."; show("done"); }
-        else if(j.paye){ $("#done-txt").textContent="Votre paiement est bien confirmé. L'e-mail de confirmation n'a pas pu être envoyé : pas d'inquiétude, nous vous contactons rapidement (ciq@13080.fr)."; show("done"); }
+        if(j.envoye){ try{localStorage.setItem(doneKey,lien||"1"); localStorage.removeItem(KEY);}catch(e){} showShare(lien); $("#done-txt").textContent="Votre paiement est confirmé et un e-mail de confirmation vient d'être envoyé à "+(j.mail||"votre adresse")+". Votre dossier va être traité par notre équipe : vous serez informé(e) par e-mail dès qu'il sera traité ou mis à jour."; show("done"); }
+        else if(j.paye){ showShare(lien); $("#done-txt").textContent="Votre paiement est bien confirmé. L'e-mail de confirmation n'a pas pu être envoyé : pas d'inquiétude, nous vous contactons rapidement (ciq@13080.fr)."; show("done"); }
         else { $("#cancel-h").textContent="Paiement non constaté"; $("#cancel-txt").textContent="Nous n'avons pas pu constater votre paiement. S'il a été débité, contactez-nous : ciq@13080.fr."; show("cancel"); }
       }).catch(function(){
         cleanUrl();
@@ -523,6 +660,15 @@
       if(type==="error"){ $("#cancel-h").textContent="Le paiement a échoué"; }
       return show("cancel");
     }
+    var pp = (h.get("parrain_prenom")||q.get("parrain_prenom")||"").trim().slice(0,80), pn = (h.get("parrain_nom")||q.get("parrain_nom")||"").trim().toUpperCase().slice(0,80);
+    if(pp && pn){
+      S.parraine="oui"; S.parrainPrenom=pp; S.parrainNom=pn;
+      $("#parrainPrenom").value=pp; $("#parrainNom").value=pn;
+      try{ sessionStorage.setItem("ciq_invite",pp+" "+pn); }catch(e){}
+      save();
+    }
+    var inv=""; try{ inv=sessionStorage.getItem("ciq_invite")||""; }catch(e){}
+    if(inv && S.parraine==="oui"){ $("#invite-txt").textContent="Vous êtes invité(e) par "+S.parrainPrenom.trim()+" "+S.parrainNom.trim().toUpperCase(); $("#invite").hidden=false; }
     var t = q.get("tarif");
     if(t && Object.prototype.hasOwnProperty.call(TARIFS,t)){ S.tarif=t; cleanUrl(); sync(); return show("identite"); }
     cleanUrl(); sync(); show("tarif");
