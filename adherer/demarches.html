@@ -280,9 +280,9 @@
     <div class="step__emoji">📱</div>
     <h2>Un numéro pour vous joindre</h2>
     <p class="step__sub">Uniquement pour les échanges liés à l'association.</p>
-    <div class="field"><label for="tel">Numéro de téléphone</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" maxlength="25"><p class="sugg" id="aide-tel" aria-live="polite" hidden></p></div>
+    <div class="field"><label for="tel">Numéro de téléphone</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="0612345678" maxlength="20"><p class="sugg" id="aide-tel" aria-live="polite" hidden></p></div>
     <button type="button" class="addlink" data-extra="extra-tel">＋ Ajouter un autre numéro (conjoint, ligne fixe…)</button>
-    <div class="extra" id="extra-tel"><div class="field"><label for="tel2">Second numéro</label><input id="tel2" type="tel" inputmode="tel" placeholder="04 42 00 00 00" maxlength="25"><p class="sugg" id="aide-tel2" aria-live="polite" hidden></p></div></div>
+    <div class="extra" id="extra-tel"><div class="field"><label for="tel2">Second numéro</label><input id="tel2" type="tel" inputmode="tel" placeholder="0442000000" maxlength="20"><p class="sugg" id="aide-tel2" aria-live="polite" hidden></p></div></div>
     <p class="error" id="err-tel"></p>
   </section>
 
@@ -473,7 +473,7 @@
   }
   function borneTel(i){
     var a = analyseTel(i.value), n = 0, out = "", c = i.selectionStart, avant = i.value.length;
-    for(var k=0;k<i.value.length;k++){ var ch=i.value[k]; if(/\d/.test(ch)){ if(n>=a.max) continue; n++; } out+=ch; }
+    for(var k=0;k<i.value.length;k++){ var ch=i.value[k]; if(!/[\d+]/.test(ch) || (ch==="+" && out.length)) continue; if(/\d/.test(ch)){ if(n>=a.max) continue; n++; } out+=ch; }
     if(out!==i.value){ i.value=out; c=Math.max(0,c-(avant-out.length)); try{i.setSelectionRange(c,c);}catch(e){} }
   }
   function telOk(v){
@@ -482,13 +482,12 @@
     if(a.type==="intl"){ if(a.inconnu) return a.d.length>=8 && a.d.length<=15; if(a.cc==="33") return /^[1-9]\d{8}$/.test(a.nat); return a.nat.length>=a.min && a.nat.length<=a.lenNat; }
     return false;
   }
-  function paires(n){ return n.replace(/(\d{2})(?=\d)/g,"$1 "); }
   function fmtTel(v){
     var a = analyseTel(v);
     if(!telOk(v)) return cleanTel(v);
-    if(a.type!=="intl" || a.cc==="33") return paires("0"+a.nat);
+    if(a.type!=="intl" || a.cc==="33") return "0"+a.nat;
     if(a.inconnu) return "+"+a.d;
-    return "+"+a.cc+" "+a.nat;
+    return "+"+a.cc+a.nat;
   }
   function aideTel(v){
     var a = analyseTel(v), reste;
@@ -505,7 +504,7 @@
     if(id==="tarif") return S.tarif ? "" : "x";
     if(id==="identite"){ if(!S.civilite) return "Choisissez votre civilité."; if(!S.prenom.trim()) return "Indiquez votre ou vos prénom(s)."; if(!S.nom.trim()) return "Indiquez votre nom de famille."; return ""; }
     if(id==="email"){ if(!reMail.test(S.email.trim())) return "Cette adresse e-mail semble incorrecte."; if(S.email2.trim() && !reMail.test(S.email2.trim())) return "La seconde adresse e-mail semble incorrecte."; return ""; }
-    if(id==="tel"){ if(!telOk(S.tel)) return "Saisissez un numéro valide (ex. 06 12 34 56 78)."; if(S.tel2.trim() && !telOk(S.tel2)) return "Le second numéro semble incorrect."; return ""; }
+    if(id==="tel"){ if(!telOk(S.tel)) return "Saisissez un numéro valide (ex. 0612345678)."; if(S.tel2.trim() && !telOk(S.tel2)) return "Le second numéro semble incorrect."; return ""; }
     if(id==="adresse") return S.adresse ? "" : "Sélectionnez une adresse dans la liste proposée.";
     if(id==="parrain"){ if(!S.parraine) return "Indiquez si un adhérent vous a parrainé(e)."; if(S.parraine==="oui"){ if(!S.parrainPrenom.trim()) return "Indiquez le prénom de votre parrain ou marraine."; if(!S.parrainNom.trim()) return "Indiquez le nom de famille de votre parrain ou marraine."; } return ""; }
     if(id==="parrainage") return S.parrainage ? "" : "Indiquez si le programme de parrainage vous intéresse.";
