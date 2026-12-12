@@ -280,9 +280,9 @@
     <div class="step__emoji">📱</div>
     <h2>Un numéro pour vous joindre</h2>
     <p class="step__sub">Uniquement pour les échanges liés à l'association.</p>
-    <div class="field"><label for="tel">Numéro de téléphone</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" maxlength="25"></div>
+    <div class="field"><label for="tel">Numéro de téléphone</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" maxlength="25"><p class="sugg" id="aide-tel" aria-live="polite" hidden></p></div>
     <button type="button" class="addlink" data-extra="extra-tel">＋ Ajouter un autre numéro (conjoint, ligne fixe…)</button>
-    <div class="extra" id="extra-tel"><div class="field"><label for="tel2">Second numéro</label><input id="tel2" type="tel" inputmode="tel" placeholder="04 42 00 00 00" maxlength="25"></div></div>
+    <div class="extra" id="extra-tel"><div class="field"><label for="tel2">Second numéro</label><input id="tel2" type="tel" inputmode="tel" placeholder="04 42 00 00 00" maxlength="25"><p class="sugg" id="aide-tel2" aria-live="polite" hidden></p></div></div>
     <p class="error" id="err-tel"></p>
   </section>
 
@@ -453,9 +453,54 @@
 
   /* validations */
   var reMail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  function cleanTel(v){ return v.replace(/[\s.\-()]/g,""); }
-  function telOk(v){ var t = cleanTel(v); if(/^0\d{9}$/.test(t)) return true; return /^(\+|00)\d{9,15}$/.test(t); }
-  function fmtTel(v){ var t = cleanTel(v); if(/^0\d{9}$/.test(t)) return t.replace(/(\d{2})(?=\d)/g,"$1 "); if(/^(\+33|0033)\d{9}$/.test(t)) return "0"+t.replace(/^(\+33|0033)/,"").replace(/(\d{2})(?=\d)/g,"$1 ").replace(/^(\d) /,"$1"); return t; }
+  /* téléphone : longueur bornée selon le début du numéro (0 → 10 chiffres, sans 0 → 9, +indicatif → selon le pays) */
+  var PAYS = {"33":["France",9,9],"262":["La Réunion / Mayotte",9,9],"590":["Guadeloupe",9,9],"594":["Guyane",9,9],"596":["Martinique",9,9],"687":["Nouvelle-Calédonie",6,6],"689":["Polynésie française",8,8],
+    "32":["Belgique",8,9],"41":["Suisse",9,9],"352":["Luxembourg",6,11],"377":["Monaco",8,9],"34":["Espagne",9,9],"39":["Italie",6,11],"351":["Portugal",9,9],"49":["Allemagne",6,11],"44":["Royaume-Uni",10,10],"31":["Pays-Bas",9,9],"43":["Autriche",4,13],
+    "1":["États-Unis / Canada",10,10],"212":["Maroc",9,9],"213":["Algérie",8,9],"216":["Tunisie",8,8],"221":["Sénégal",9,9],"225":["Côte d'Ivoire",10,10]};
+  function cleanTel(v){ return v.replace(/[^\d+]/g,"").replace(/(?!^)\+/g,""); }
+  function analyseTel(v){
+    var t = cleanTel(v), d;
+    if(/^(\+|00)/.test(t)){
+      var p0 = /^00/.test(t) ? 2 : 0;
+      d = t.replace(/^(\+|00)/,"");
+      for(var n=3;n>=1;n--){ var cc=d.slice(0,n); if(d.length>=n && PAYS[cc]){ var nat=d.slice(n), z=/^0/.test(nat)?1:0; return {type:"intl",cc:cc,pays:PAYS[cc][0],nat:nat.slice(z),min:PAYS[cc][1],max:PAYS[cc][2]+z+n+p0,lenNat:PAYS[cc][2]}; } }
+      return {type:"intl",cc:d.slice(0,3),pays:"",nat:"",min:0,max:15+p0,inconnu:true,d:d};
+    }
+    d = t.replace(/\+/g,"");
+    if(/^0/.test(d)) return {type:"fr0",nat:d.slice(1),max:10};
+    if(d) return {type:"fr",nat:d,max:9};
+    return {type:"vide",max:10};
+  }
+  function borneTel(i){
+    var a = analyseTel(i.value), n = 0, out = "", c = i.selectionStart, avant = i.value.length;
+    for(var k=0;k<i.value.length;k++){ var ch=i.value[k]; if(/\d/.test(ch)){ if(n>=a.max) continue; n++; } out+=ch; }
+    if(out!==i.value){ i.value=out; c=Math.max(0,c-(avant-out.length)); try{i.setSelectionRange(c,c);}catch(e){} }
+  }
+  function telOk(v){
+    var a = analyseTel(v);
+    if(a.type==="fr0" || a.type==="fr") return /^[1-9]\d{8}$/.test(a.nat);
+    if(a.type==="intl"){ if(a.inconnu) return a.d.length>=8 && a.d.length<=15; if(a.cc==="33") return /^[1-9]\d{8}$/.test(a.nat); return a.nat.length>=a.min && a.nat.length<=a.lenNat; }
+    return false;
+  }
+  function paires(n){ return n.replace(/(\d{2})(?=\d)/g,"$1 "); }
+  function fmtTel(v){
+    var a = analyseTel(v);
+    if(!telOk(v)) return cleanTel(v);
+    if(a.type!=="intl" || a.cc==="33") return paires("0"+a.nat);
+    if(a.inconnu) return "+"+a.d;
+    return "+"+a.cc+" "+a.nat;
+  }
+  function aideTel(v){
+    var a = analyseTel(v), reste;
+    if(a.type==="vide" || (a.type==="intl" && a.inconnu && a.d.length<4)) return "";
+    if(a.type==="fr0" || a.type==="fr" || (a.type==="intl" && a.cc==="33")){
+      reste = 9 - a.nat.length;
+      return "Numéro français (+33)"+(reste>0 ? " · encore "+reste+" chiffre"+(reste>1?"s":"") : " ✓");
+    }
+    if(a.inconnu) return "Numéro international (+"+a.d.slice(0,3)+"…) — vérifiez l'indicatif du pays";
+    reste = a.lenNat - a.nat.length;
+    return "Indicatif +"+a.cc+" ("+a.pays+")"+(a.nat.length<a.min ? " · encore "+(a.min-a.nat.length)+" chiffre"+(a.min-a.nat.length>1?"s":"") : " ✓");
+  }
   function problem(id){
     if(id==="tarif") return S.tarif ? "" : "x";
     if(id==="identite"){ if(!S.civilite) return "Choisissez votre civilité."; if(!S.prenom.trim()) return "Indiquez votre ou vos prénom(s)."; if(!S.nom.trim()) return "Indiquez votre nom de famille."; return ""; }
@@ -487,7 +532,8 @@
   /* champs texte */
   ["prenom","nom","email","email2","tel","tel2","parrainPrenom","parrainNom"].forEach(function(k){
     var i = $("#"+k); i.value = S[k]||"";
-    i.addEventListener("input",function(){ if(k==="nom"||k==="parrainNom"){ var c=i.selectionStart; i.value=i.value.toUpperCase(); try{i.setSelectionRange(c,c);}catch(e){} } S[k]=i.value; i.classList.remove("bad"); $("#err-"+FLOW[cur]).textContent=""; refresh(); save(); });
+    i.addEventListener("input",function(){ if(k==="tel"||k==="tel2") borneTel(i); if(k==="nom"||k==="parrainNom"){ var c=i.selectionStart; i.value=i.value.toUpperCase(); try{i.setSelectionRange(c,c);}catch(e){} } S[k]=i.value; i.classList.remove("bad"); $("#err-"+FLOW[cur]).textContent=""; refresh(); save(); });
+    var aide = $("#aide-"+k); if(aide){ var maj=function(){ var t=aideTel(i.value); aide.textContent=t; aide.hidden=!t; }; maj(); i.addEventListener("input",maj); }
   });
   /* fautes de frappe courantes dans le domaine de l'adresse e-mail (suggestion, non bloquant) */
   var DOMAINES = ["gmail.com","hotmail.fr","hotmail.com","outlook.fr","outlook.com","live.fr","yahoo.fr","yahoo.com","orange.fr","wanadoo.fr","free.fr","sfr.fr","neuf.fr","laposte.net","icloud.com","me.com","bbox.fr","aol.com","gmx.fr","protonmail.com","proton.me"];
