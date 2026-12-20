@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Régler ma cotisation - CIQ Luynes en action | ciq.13080.fr</title>
+<link rel="icon" href="https://actus.13080.fr/wp-content/uploads/2026/08/CIQ-LEA-Logo-carre-bleu.png">
+
+<!-- Confidentialité : lit les paramètres de l'adresse (lien de parrainage, retour de paiement)
+     puis les efface AVANT le chargement des outils de mesure d'audience ci-dessous. -->
+<script>
+(function(){
+  var l = window.location;
+  window.CIQ_PARAMS = { search: l.search || "", hash: l.hash || "" };
+  if(l.search || l.hash){ try{ history.replaceState(null, "", l.pathname); }catch(e){} }
+})();
+</script>
+
+<!-- Matomo -->
+<script>
+  var _paq = window._paq = window._paq || [];
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="//vigie.siweb.13080.fr/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '9']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W1ZCPKJ1TB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W1ZCPKJ1TB');
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "y7givzu010");
+</script>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+  :root{
+    --navy:#242E63; --gold:#FFC500; --gold-dark:#AD8901; --white:#FFFFFF;
+    --muted:rgba(36,46,99,.62); --line:rgba(36,46,99,.14); --err:#B3261E;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--white);color:var(--navy);font-family:'Outfit',sans-serif;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+  h1,h2{font-family:'Outfit',sans-serif;font-weight:700;margin:0;letter-spacing:-0.015em;}
+  :focus-visible{outline:2px solid var(--gold-dark);outline-offset:3px;}
+  @media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important;transition-duration:0.01ms !important;}}
+
+  /* ===== HEADERS (identiques au site) ===== */
+  .site-header{background:#242E63;display:flex;justify-content:center;align-items:center;padding:16px 0;}
+  .site-header__logo-link{display:block;line-height:0;}
+  .site-header__logo{display:block !important;width:300px !important;height:auto !important;max-width:90vw !important;}
+  .sub-header{background:#242E63;padding:16px 24px;position:relative;z-index:1000;}
+  .sub-header__inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;position:relative;}
+  .sub-header__brand{display:flex;align-items:center;gap:16px;}
+  .sub-header__site-link{color:#FFF;text-decoration:none;font-weight:600;font-size:16px;white-space:nowrap;}
+  .sub-header__site-link:hover,.sub-header__site-link:focus{color:#FFC500;}
+  .sub-header__back-link{color:rgba(255,255,255,.55);text-decoration:none;font-size:13px;white-space:nowrap;transition:color .2s ease;}
+  .sub-header__back-link:hover,.sub-header__back-link:focus{color:#FFC500;}
+  .sub-header__toggle{display:none;}
+  .sub-header__burger{display:none;flex-direction:column;justify-content:space-between;width:26px;height:18px;cursor:pointer;z-index:1002;}
+  .sub-header__burger span{display:block;height:2px;width:100%;background:#FFF;border-radius:2px;transition:transform .3s ease,opacity .3s ease;}
+  .sub-header__nav{display:flex;align-items:center;gap:24px;}
+  .sub-header__link{color:#FFF;text-decoration:none;font-size:15px;white-space:nowrap;}
+  .sub-header__link:hover,.sub-header__link:focus{color:#FFC500;}
+  .sub-header__btn{text-decoration:none;font-size:15px;font-weight:600;padding:8px 18px;border-radius:6px;white-space:nowrap;transition:background-color .2s ease,color .2s ease;}
+  .sub-header__btn--primary{background:#FFC500;color:#242E63;}
+  .sub-header__btn--primary:hover,.sub-header__btn--primary:focus{background:#e6b100;}
+  .sub-header__btn--secondary{background:transparent;color:#FFF;border:1px solid #FFF;}
+  .sub-header__btn--secondary:hover,.sub-header__btn--secondary:focus{background:#FFF;color:#242E63;}
+  @media (max-width:860px){
+    .sub-header__burger{display:flex;}
+    .sub-header__nav{position:absolute;z-index:1001;top:100%;left:0;right:0;margin-top:16px;background:#242E63;flex-direction:column;align-items:flex-start;gap:16px;padding:0 24px;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.25);max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;}
+    .sub-header__toggle:checked ~ .sub-header__nav{max-height:400px;padding-top:20px;padding-bottom:20px;}
+    .sub-header__btn{width:100%;text-align:center;}
+    .sub-header__toggle:checked ~ .sub-header__burger span:nth-child(1){transform:translateY(8px) rotate(45deg);}
+    .sub-header__toggle:checked ~ .sub-header__burger span:nth-child(2){opacity:0;}
+    .sub-header__toggle:checked ~ .sub-header__burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg);}
+  }
+
+  /* ===== ASSISTANT ===== */
+  .setup{padding:48px 20px 72px;min-height:calc(100vh - 220px);display:flex;flex-direction:column;align-items:center;}
+  .setup__box{width:100%;max-width:560px;}
+  .progress{display:flex;gap:8px;justify-content:center;margin-bottom:40px;}
+  .progress i{height:5px;flex:1;max-width:56px;border-radius:99px;background:var(--line);transition:background .3s ease;}
+  .progress i.on{background:var(--gold-dark);}
+  .step{display:none;animation:in .38s cubic-bezier(.2,.8,.2,1);}
+  .step.active{display:block;}
+  .step.back{animation-name:inBack;}
+  @keyframes in{from{opacity:0;transform:translateX(36px);}to{opacity:1;transform:none;}}
+  @keyframes inBack{from{opacity:0;transform:translateX(-36px);}to{opacity:1;transform:none;}}
+  .step__emoji{font-size:3rem;line-height:1;margin-bottom:16px;}
+  .step h1,.step h2{font-size:clamp(1.7rem,4.6vw,2.2rem);font-weight:800;line-height:1.15;}
+  .step__sub{color:var(--muted);line-height:1.6;margin:12px 0 28px;font-size:1.02rem;}
+  .eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:12px;}
+
+  .choices{display:grid;gap:12px;}
+  .choice{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;border:1.5px solid var(--line);border-radius:14px;position:relative;transition:border-color .15s,box-shadow .15s,transform .15s;}
+  .choice:hover{border-color:rgba(36,46,99,.4);}
+  .choice:active{transform:scale(.99);}
+  .choice[aria-checked=true]{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy);}
+  .choice__price{font-size:2rem;font-weight:800;line-height:1;}
+  .choice__txt strong{display:block;font-size:1.05rem;}
+  .choice__txt span{color:var(--muted);font-size:.92rem;}
+  .choice__badge{position:absolute;top:-11px;right:18px;background:var(--gold);color:var(--navy);font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:4px 10px;border-radius:99px;}
+  .choice--best[aria-checked=true]{background:var(--navy);color:var(--white);}
+  .choice--best[aria-checked=true] .choice__txt span{color:rgba(255,255,255,.75);}
+  .choice--best[aria-checked=true] .choice__price{color:var(--gold);}
+  .civ{grid-template-columns:repeat(3,1fr);margin-bottom:22px;}
+  .civ .choice{justify-content:center;padding:16px 8px;font-weight:600;text-align:center;}
+  .civ.yn{grid-template-columns:repeat(2,1fr);}
+  .perks{list-style:none;margin:0 0 26px;padding:18px 20px;border-radius:14px;background:rgba(255,197,0,.12);border:1.5px solid rgba(173,137,1,.35);}
+  .perks li{position:relative;padding-left:26px;line-height:1.55;margin:0 0 8px;}
+  .perks li:last-child{margin-bottom:0;}
+  .invite{display:flex;align-items:center;gap:10px;background:rgba(255,197,0,.14);border:1.5px solid rgba(173,137,1,.35);border-radius:12px;padding:12px 16px;margin:0 0 22px;font-weight:600;}
+  .invite[hidden]{display:none;}
+  .share{text-align:left;margin:4px 0 28px;padding:22px 22px 18px;border-radius:14px;background:rgba(255,197,0,.12);border:1.5px solid rgba(173,137,1,.35);}
+  .share[hidden]{display:none;}
+  .share h3{font-size:1.25rem;font-weight:800;margin:0 0 6px;}
+  .share p{color:var(--muted);line-height:1.55;margin:0 0 16px;}
+  .share__link{display:flex;gap:8px;margin-bottom:14px;}
+  .share__link input{flex:1;min-width:0;font:inherit;font-size:.9rem;color:var(--navy);padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--white);}
+  .share__copy{all:unset;cursor:pointer;padding:12px 16px;border-radius:10px;background:var(--navy);color:var(--white);font-weight:700;font-size:.9rem;white-space:nowrap;}
+  .share__btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .share__btns a{white-space:nowrap;display:flex;justify-content:center;align-items:center;gap:6px;padding:12px 8px;border:1.5px solid var(--line);border-radius:10px;background:var(--white);color:var(--navy);font-weight:600;font-size:.92rem;text-decoration:none;}
+  .share__btns a:hover{border-color:var(--navy);}
+  .share__native{width:100%;margin-bottom:12px;}
+  .share__native[hidden]{display:none;}
+  .pay .choice__ico{font-size:1.6rem;line-height:1;}
+  .pay .choice{justify-content:flex-start;}
+  .depot{border:1.5px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:18px;}
+  .depot__k{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-dark);margin:0 0 6px;}
+  .depot__v{font-size:1.08rem;font-weight:700;line-height:1.5;margin:0;}
+  .depot + .depot{margin-top:-4px;}
+  .sugg{margin:8px 0 0;font-size:.92rem;color:var(--navy);}
+  .sugg[hidden]{display:none;}
+  .sugg button{all:unset;cursor:pointer;color:var(--gold-dark);font-weight:700;text-decoration:underline;}
+  .perks li::before{content:"✓";position:absolute;left:0;top:0;color:var(--gold-dark);font-weight:800;}
+
+  .field{margin-bottom:18px;}
+  .field label{display:block;font-weight:600;font-size:.92rem;margin-bottom:8px;}
+  .field input{width:100%;font:inherit;font-size:1.1rem;color:var(--navy);padding:16px 18px;border:1.5px solid var(--line);border-radius:12px;background:var(--white);transition:border-color .15s,box-shadow .15s;}
+  .field input::placeholder{color:rgba(36,46,99,.38);}
+  .field input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(36,46,99,.12);}
+  .field input#nom,.field input#parrainNom{text-transform:uppercase;}
+  .field input.bad{border-color:var(--err);}
+  .field.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .chip{display:inline-flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:99px;padding:8px 16px;font-size:.92rem;font-weight:600;margin-bottom:22px;}
+  .error{color:var(--err);font-size:.9rem;font-weight:500;margin:6px 0 0;min-height:1.2em;}
+  .addlink{all:unset;cursor:pointer;color:var(--gold-dark);font-weight:600;font-size:.95rem;}
+  .addlink:hover{text-decoration:underline;}
+  .extra{display:none;margin-top:16px;}
+  .extra.open{display:block;}
+
+  .ban{position:relative;}
+  .ban__list{list-style:none;margin:6px 0 0;padding:6px;position:absolute;left:0;right:0;z-index:20;background:var(--white);border:1.5px solid var(--line);border-radius:12px;box-shadow:0 12px 28px rgba(36,46,99,.16);max-height:280px;overflow:auto;}
+  .ban__list li button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:12px 14px;border-radius:8px;font-size:.98rem;}
+  .ban__list li button:hover,.ban__list li button[aria-selected=true]{background:rgba(36,46,99,.07);}
+  .ban__list small{display:block;color:var(--muted);}
+  .ban__ok{display:none;margin-top:10px;font-weight:600;color:var(--navy);}
+  .ban__ok.show{display:block;}
+  .ban__ok::before{content:"✓ ";color:var(--gold-dark);}
+
+  .recap{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:20px;}
+  .recap__row{display:flex;justify-content:space-between;gap:16px;padding:14px 18px;border-bottom:1px solid var(--line);}
+  .recap__row:last-child{border-bottom:0;}
+  .recap__k{color:var(--muted);font-size:.9rem;flex:0 0 38%;}
+  .recap__v{font-weight:600;text-align:right;word-break:break-word;}
+  .recap__edit{all:unset;cursor:pointer;color:var(--gold-dark);font-size:.85rem;font-weight:600;margin-left:10px;}
+  .total{display:flex;justify-content:space-between;align-items:baseline;padding:18px 20px;background:var(--navy);color:var(--white);border-radius:14px;margin-bottom:8px;}
+  .total strong{font-size:1.9rem;color:var(--gold);}
+  .legal{font-size:.85rem;color:var(--muted);line-height:1.5;margin:14px 0 0;}
+
+  .nav{display:flex;gap:12px;margin-top:32px;}
+  .btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:16px 28px;border-radius:12px;font-weight:700;font-size:1.02rem;transition:opacity .15s,transform .15s;}
+  .btn:hover{transform:translateY(-1px);}
+  .btn--next{flex:1;background:var(--gold-dark);color:var(--white);}
+  .btn--next[disabled]{opacity:.35;cursor:not-allowed;transform:none;}
+  .btn--prev{border:1.5px solid var(--line);color:var(--navy);}
+  .btn--prev[hidden]{display:none;}
+  .btn--prev[disabled]{opacity:.35;cursor:not-allowed;transform:none;}
+
+  /* Bouton principal -> barre de progression pendant l'appel API (paiement HelloAsso, enregistrement chèque / espèces) */
+  @property --p{syntax:'<percentage>';inherits:false;initial-value:0%;}
+  .btn--next.is-loading,.btn--next.is-loading[disabled]{
+    --p:0%;
+    opacity:1;cursor:progress;transform:none;
+    color:var(--navy);
+    background:linear-gradient(90deg,var(--gold) var(--p),rgba(36,46,99,.08) var(--p));
+    box-shadow:inset 0 0 0 1.5px rgba(36,46,99,.35);
+    transition:--p .3s ease-out;
+    overflow:hidden;
+  }
+  .center{text-align:center;}
+  .spinner{width:44px;height:44px;border:4px solid var(--line);border-top-color:var(--gold-dark);border-radius:50%;margin:0 auto 24px;animation:spin .9s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  /* ===== FOOTER (identique au site) ===== */
+  .site-footer{background:#242E63;color:#FFF;display:flex;flex-direction:column;align-items:center;padding:32px 16px;text-align:center;}
+  .site-footer__logo{display:block;width:300px;height:auto;max-width:90vw;margin:0 0 20px 0;}
+  .site-footer__links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;}
+  .site-footer__link{color:#FFF;text-decoration:none;font-size:14px;font-weight:500;}
+  .site-footer__link:hover,.site-footer__link:focus{color:#FFC500;text-decoration:underline;}
+  .site-footer__separator{color:#FFC500;font-size:14px;}
+  @media (max-width:600px){.site-footer__logo{width:220px;}.field.row2{grid-template-columns:1fr;}.setup{padding-top:32px;}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="https://ciq.13080.fr" class="site-header__logo-link" aria-label="Retour à l'accueil">
+    <img src="https://actus.13080.fr/wp-content/uploads/2026/08/CIQ-LEA-Logo-rectangulaire-blanc.png" alt="CIQ Léa Actus" class="site-header__logo">
+  </a>
+</header>
+
+<header class="sub-header">
+  <div class="sub-header__inner">
+    <div class="sub-header__brand">
+      <a href="https://ciq.13080.fr/" class="sub-header__site-link">ciq.13080.fr</a>
+      <a href="https://13080.fr" class="sub-header__back-link" aria-label="Retour vers 13080.fr">← 13080.fr</a>
+    </div>
+    <input type="checkbox" id="sub-header-toggle" class="sub-header__toggle" />
+    <label for="sub-header-toggle" class="sub-header__burger" aria-label="Ouvrir le menu"><span></span><span></span><span></span></label>
+    <nav class="sub-header__nav" aria-label="Menu principal">
+      <a href="https://ciq.13080.fr/" class="sub-header__link">Accueil</a>
+      <a href="https://ciq.13080.fr/quisommesnous" class="sub-header__link">Qui sommes-nous ?</a>
+      <a href="https://ciq.13080.fr/moyens/" class="sub-header__link">Nos moyens d'action</a>
+      <a href="https://ciq.13080.fr/adherer" class="sub-header__btn sub-header__btn--primary">Adhérer</a>
+      <a href="https://ciq.13080.fr/contact" class="sub-header__btn sub-header__btn--secondary">Nous contacter</a>
+    </nav>
+  </div>
+</header>
+
+<main class="setup">
+<div class="setup__box">
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- 1. Formule -->
+  <section class="step" data-id="tarif">
+    <p class="invite" id="invite" hidden><span>🤝</span><span id="invite-txt"></span></p>
+    <span class="eyebrow">Adhésion particuliers</span>
+    <h1>💪 Choisissez votre cotisation</h1>
+    <p class="step__sub">Plus l'engagement est long, plus le tarif annuel est avantageux. Aucune subvention : chaque adhésion compte.</p>
+    <div class="choices" role="radiogroup" aria-label="Cotisation">
+      <button type="button" class="choice" role="radio" aria-checked="false" data-tarif="1an"><span class="choice__txt"><strong>1 an</strong><span>Simple et sans engagement</span></span><span class="choice__price">10 €</span></button>
+      <button type="button" class="choice choice--best" role="radio" aria-checked="false" data-tarif="4ans"><span class="choice__badge">Meilleur rapport</span><span class="choice__txt"><strong>4 ans</strong><span>soit 7,50 €/an</span></span><span class="choice__price">30 €</span></button>
+      <button type="button" class="choice" role="radio" aria-checked="false" data-tarif="10ans"><span class="choice__txt"><strong>10 ans</strong><span>soit 5 €/an</span></span><span class="choice__price">50 €</span></button>
+    </div>
+  </section>
+
+  <!-- 2. Identité -->
+  <section class="step" data-id="identite">
+    <div class="chip" id="chip"><span id="chip-txt"></span><button type="button" class="addlink" id="chip-edit">Modifier</button></div>
+    <div class="step__emoji">👋</div>
+    <h2>Faisons connaissance</h2>
+    <p class="step__sub">Comment devons-nous vous appeler ?</p>
+    <div class="choices civ" role="radiogroup" aria-label="Civilité">
+      <button type="button" class="choice" role="radio" aria-checked="false" data-civ="M.">M.</button>
+      <button type="button" class="choice" role="radio" aria-checked="false" data-civ="Mme.">Mme.</button>
+      <button type="button" class="choice" role="radio" aria-checked="false" data-civ="M. et Mme.">M. et Mme.</button>
+    </div>
+    <div class="field"><label for="prenom">Prénom(s)</label><input id="prenom" autocomplete="given-name" placeholder="Ex. : Jean" maxlength="80"></div>
+    <div class="field"><label for="nom">Nom de famille</label><input id="nom" autocomplete="family-name" placeholder="Ex. : Dupont" maxlength="80"></div>
+    <p class="error" id="err-identite"></p>
+  </section>
+
+  <!-- 3. E-mail -->
+  <section class="step" data-id="email">
+    <div class="step__emoji">✉️</div>
+    <h2>Votre adresse e-mail</h2>
+    <p class="step__sub">Vous y recevrez la confirmation de votre adhésion.</p>
+    <div class="field"><label for="email">Adresse e-mail</label><input id="email" type="email" inputmode="email" autocomplete="email" placeholder="prenom.nom@exemple.fr" maxlength="120"><p class="sugg" id="sugg-email" hidden></p></div>
+    <button type="button" class="addlink" data-extra="extra-email">＋ Ajouter une autre adresse e-mail (conjoint…)</button>
+    <div class="extra" id="extra-email"><div class="field"><label for="email2">Seconde adresse e-mail</label><input id="email2" type="email" inputmode="email" placeholder="conjoint@exemple.fr" maxlength="120"><p class="sugg" id="sugg-email2" hidden></p></div></div>
+    <p class="error" id="err-email"></p>
+  </section>
+
+  <!-- 4. Téléphone -->
+  <section class="step" data-id="tel">
+    <div class="step__emoji">📱</div>
+    <h2>Un numéro pour vous joindre</h2>
+    <p class="step__sub">Uniquement pour les échanges liés à l'association.</p>
+    <div class="field"><label for="tel">Numéro de téléphone</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="0612345678" maxlength="20"><p class="sugg" id="aide-tel" aria-live="polite" hidden></p></div>
+    <button type="button" class="addlink" data-extra="extra-tel">＋ Ajouter un autre numéro (conjoint, ligne fixe…)</button>
+    <div class="extra" id="extra-tel"><div class="field"><label for="tel2">Second numéro</label><input id="tel2" type="tel" inputmode="tel" placeholder="0442000000" maxlength="20"><p class="sugg" id="aide-tel2" aria-live="polite" hidden></p></div></div>
+    <p class="error" id="err-tel"></p>
+  </section>
+
+  <!-- 5. Adresse -->
+  <section class="step" data-id="adresse">
+    <div class="step__emoji">🏡</div>
+    <h2>Où habitez-vous ?</h2>
+    <p class="step__sub">Commencez à saisir votre adresse, puis choisissez la bonne proposition dans la liste.</p>
+    <div class="field ban">
+      <label for="adr">Adresse postale</label>
+      <input id="adr" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="adr-list" placeholder="Ex. : 12 rue de la Mairie, Luynes">
+      <ul class="ban__list" id="adr-list" role="listbox" hidden></ul>
+      <div class="ban__ok" id="adr-ok"></div>
+    </div>
+    <p class="error" id="err-adresse"></p>
+  </section>
+
+  <!-- 6. Parrain -->
+  <section class="step" data-id="parrain">
+    <div class="step__emoji">🤝</div>
+    <h2>Quelqu'un vous a-t-il parrainé(e) ?</h2>
+    <p class="step__sub">Un adhérent du CIQ Luynes en action vous a-t-il proposé de nous rejoindre ?</p>
+    <div class="choices civ yn" role="radiogroup" aria-label="Parrainé(e) par un adhérent">
+      <button type="button" class="choice" role="radio" aria-checked="false" data-parraine="oui">Oui</button>
+      <button type="button" class="choice" role="radio" aria-checked="false" data-parraine="non">Non</button>
+    </div>
+    <div class="extra" id="extra-parrain">
+      <p class="step__sub" style="margin-top:0">Indiquez le nom de votre parrain ou marraine.</p>
+      <div class="field"><label for="parrainPrenom">Son prénom</label><input id="parrainPrenom" autocomplete="off" placeholder="Ex. : Marie" maxlength="80"></div>
+      <div class="field"><label for="parrainNom">Son nom de famille</label><input id="parrainNom" autocomplete="off" placeholder="Ex. : Martin" maxlength="80"></div>
+    </div>
+    <p class="error" id="err-parrain"></p>
+  </section>
+
+  <!-- 7. Programme de parrainage -->
+  <section class="step" data-id="parrainage">
+    <div class="step__emoji">🎁</div>
+    <h2>Envie de parrainer à votre tour ?</h2>
+    <p class="step__sub">Plus nous sommes nombreux, plus la voix de Luynes porte. Avec notre programme de parrainage, faire adhérer vos proches peut vous valoir une année d'adhésion offerte.</p>
+    <ul class="perks">
+      <li>Parlez du CIQ à vos voisins, amis ou à votre famille.</li>
+      <li>Lors de leur adhésion, ils indiquent votre nom comme parrain.</li>
+      <li>Vous pouvez recevoir une année d'adhésion offerte : nous vous en préciserons les conditions par e-mail.</li>
+    </ul>
+    <p style="font-weight:600;margin:0 0 14px;">Souhaitez-vous participer au programme de parrainage ?</p>
+    <div class="choices civ yn" role="radiogroup" aria-label="Participation au programme de parrainage">
+      <button type="button" class="choice" role="radio" aria-checked="false" data-parrainage="oui">Oui, ça m'intéresse</button>
+      <button type="button" class="choice" role="radio" aria-checked="false" data-parrainage="non">Non merci</button>
+    </div>
+    <p class="error" id="err-parrainage"></p>
+  </section>
+
+  <!-- 8. Récapitulatif -->
+  <section class="step" data-id="recap">
+    <div class="step__emoji">✅</div>
+    <h2>Tout est bon ?</h2>
+    <p class="step__sub">Vérifiez vos informations avant de choisir votre mode de règlement.</p>
+    <div class="recap" id="recap"></div>
+    <div class="total"><span>Total à régler</span><strong id="total"></strong></div>
+    <p class="legal">Vous pourrez régler par carte bancaire, en espèces ou par chèque à l'étape suivante.</p>
+    <p class="error" id="err-recap"></p>
+  </section>
+
+  <!-- 9. Mode de règlement -->
+  <section class="step" data-id="reglement">
+    <div class="step__emoji">💰</div>
+    <h2>Comment souhaitez-vous régler ?</h2>
+    <p class="step__sub">Montant de votre cotisation : <strong id="reg-total"></strong></p>
+    <div class="choices pay" role="radiogroup" aria-label="Mode de règlement">
+      <button type="button" class="choice" role="radio" aria-checked="false" data-reglement="cb"><span class="choice__ico">💳</span><span class="choice__txt"><strong>Carte bancaire</strong><span>Paiement en ligne 100 % sécurisé par HelloAsso</span></span></button>
+      <button type="button" class="choice" role="radio" aria-checked="false" data-reglement="especes"><span class="choice__ico">💶</span><span class="choice__txt"><strong>Espèces</strong><span>À déposer au siège du CIQ</span></span></button>
+      <button type="button" class="choice" role="radio" aria-checked="false" data-reglement="cheque"><span class="choice__ico">🧾</span><span class="choice__txt"><strong>Chèque bancaire</strong><span>À déposer au siège du CIQ</span></span></button>
+    </div>
+    <p class="error" id="err-reglement"></p>
+  </section>
+
+  <!-- 10. Dépôt espèces / chèque -->
+  <section class="step" data-id="depot">
+    <div class="step__emoji">📬</div>
+    <h2 id="depot-h"></h2>
+    <p class="step__sub" id="depot-txt"></p>
+    <div class="depot"><p class="depot__k">Montant</p><p class="depot__v" id="depot-montant"></p></div>
+    <div class="depot"><p class="depot__k">Où le déposer</p><p class="depot__v">Siège du CIQ Luynes en action<br>9 Allée de Lodena, Luynes<br>13080 Aix-en-Provence</p></div>
+    <div class="depot" id="depot-nom-box"><p class="depot__k">Nom à indiquer</p><p class="depot__v" id="depot-nom"></p></div>
+    <p class="legal">Votre adhésion sera validée dès réception de votre règlement. En validant, vous recevez tout de suite un e-mail récapitulatif avec ces informations.</p>
+    <p class="error" id="err-depot"></p>
+  </section>
+
+  <!-- Retour paiement -->
+  <section class="step center" data-id="wait"><div class="spinner"></div><h2>Un instant…</h2><p class="step__sub" id="wait-txt">Nous finalisons votre adhésion.</p></section>
+  <section class="step center" data-id="done">
+    <div class="step__emoji" id="done-emoji">🎉</div><h2 id="done-h">Merci pour votre adhésion !</h2>
+    <p class="step__sub" id="done-txt">Votre paiement est confirmé et un e-mail de confirmation vient de vous être envoyé. Votre dossier va être traité par notre équipe : vous serez informé(e) par e-mail dès qu'il sera traité ou mis à jour.</p>
+    <div class="share" id="share" hidden>
+      <span class="eyebrow">Programme de parrainage</span>
+      <h3>🎁 Partagez votre lien de parrainage</h3>
+      <p>Envoyez-le à vos voisins, amis ou à votre famille : s'ils adhèrent avec ce lien, votre nom sera déjà indiqué comme parrain.</p>
+      <button type="button" class="btn btn--next share__native" id="share-native" hidden>Partager mon lien</button>
+      <div class="share__link"><input id="share-url" readonly aria-label="Votre lien de parrainage"><button type="button" class="share__copy" id="share-copy">Copier</button></div>
+      <div class="share__btns">
+        <a id="share-mail" href="#">✉️ E-mail</a>
+        <a id="share-sms" href="#">💬 SMS</a>
+        <a id="share-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <a class="btn btn--next" href="https://ciq.13080.fr" style="display:flex">Retour à l'accueil</a>
+  </section>
+  <section class="step center" data-id="cancel">
+    <div class="step__emoji">↩️</div><h2 id="cancel-h">Paiement non finalisé</h2>
+    <p class="step__sub" id="cancel-txt">Aucun montant n'a été débité. Vos informations sont conservées : vous pouvez reprendre quand vous le souhaitez.</p>
+    <button type="button" class="btn btn--next" id="retry" style="display:flex">Reprendre mon adhésion</button>
+  </section>
+
+  <div class="nav" id="nav">
+    <button type="button" class="btn btn--prev" id="prev" hidden>← Retour</button>
+    <button type="button" class="btn btn--next" id="next" disabled>Continuer</button>
+  </div>
+</div>
+</main>
+
+<footer class="site-footer">
+  <img src="https://actus.13080.fr/wp-content/uploads/2026/08/CIQ-LEA-Logo-rectangulaire-blanc.png" alt="CIQ Léa" class="site-footer__logo">
+  <nav class="site-footer__links" aria-label="Liens du pied de page">
+    <a href="https://13080.fr" class="site-footer__link">Retour sur 13080.fr</a>
+    <span class="site-footer__separator">•</span>
+    <a href="https://13080.fr/mentions-legales" class="site-footer__link">Mentions légales</a>
+    <span class="site-footer__separator">•</span>
+    <a href="https://ciq.13080.fr/contact" class="site-footer__link">Nous contacter</a>
+  </nav>
+</footer>
+
+<script>
+(function(){
+  /* >>> À RENSEIGNER : URL de déclenchement HTTP du flux Power Automate (voir README) <<< */
+  var FLOW_URL = "https://default403611541d9141c3b14ddd403256e1.be.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/13/workflows/f81b23661cd24f04a024b1ab21693609/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=8TqVaXKGT148YyPCGOMvmW1Vvs-auxGcZU-lY3FI5PA";
+
+  var TARIFS = {"1an":{l:"1 an",p:"10 €"},"4ans":{l:"4 ans",p:"30 €"},"10ans":{l:"10 ans",p:"50 €"}};
+  var FLOW = ["tarif","identite","email","tel","adresse","parrain","parrainage","recap","reglement","depot"];
+  var KEY = "ciq_adhesion_v1";
+  var S = {tarif:"",civilite:"",prenom:"",nom:"",email:"",email2:"",tel:"",tel2:"",adresse:null,parraine:"",parrainPrenom:"",parrainNom:"",parrainage:"",reglement:""};
+  var cur = 0, busy = false;
+  var $ = function(s,c){return (c||document).querySelector(s);};
+  var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
+  var next = $("#next"), prev = $("#prev");
+
+  /* barre de progression : le bouton principal se remplit pendant l'appel API (progression simulée, complétée à la réponse) */
+  var pgTimer, pgVal = 0;
+  function setP(v){ pgVal = v; next.style.setProperty("--p", v.toFixed(1)+"%"); }
+  function startLoading(txt){
+    busy = true; prev.disabled = true; next.disabled = true;
+    next.classList.add("is-loading"); next.setAttribute("aria-busy","true");
+    next.textContent = txt; setP(4);
+    clearInterval(pgTimer);
+    pgTimer = setInterval(function(){ setP(pgVal + (92 - pgVal)*0.05); }, 150);
+  }
+  function resetLoading(){
+    clearInterval(pgTimer);
+    next.classList.remove("is-loading"); next.removeAttribute("aria-busy"); next.style.removeProperty("--p");
+    busy = false; prev.disabled = false; refresh(); label();
+  }
+  /* réponse reçue : la barre se complète, puis on enchaîne */
+  function endLoading(txt){
+    clearInterval(pgTimer); if(txt) next.textContent = txt; setP(100);
+    return new Promise(function(r){ setTimeout(r, 400); });
+  }
+  /* retour arrière du navigateur depuis HelloAsso : on ne reste pas bloqué sur une barre pleine */
+  window.addEventListener("pageshow", function(e){ if(e.persisted && busy) resetLoading(); });
+
+  try{ var sv = JSON.parse(localStorage.getItem(KEY)||"null"); if(sv) S = Object.assign(S,sv); }catch(e){}
+  function save(){ try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} }
+
+  /* progression */
+  var pg = $("#progress"); FLOW.forEach(function(){pg.appendChild(document.createElement("i"));});
+
+  function show(id, back){
+    $$(".step").forEach(function(s){ s.classList.remove("active","back"); });
+    var el = $('.step[data-id="'+id+'"]'); el.classList.add("active"); if(back) el.classList.add("back");
+    var i = FLOW.indexOf(id); cur = i;
+    $$("#progress i").forEach(function(b,k){ b.classList.toggle("on", i>=0 && k<=i); });
+    pg.style.display = i<0 ? "none" : "flex";
+    $("#nav").style.display = i<0 ? "none" : "flex";
+    prev.hidden = i<=0;
+    if(id==="reglement") $("#reg-total").textContent = TARIFS[S.tarif].p+" ("+TARIFS[S.tarif].l+")";
+    if(id==="depot") buildDepot();
+    label();
+    if(id==="identite") $("#chip-txt").textContent = "Cotisation : "+TARIFS[S.tarif].l+" · "+TARIFS[S.tarif].p;
+    refresh();
+    var f = $("input:not([type=hidden])", el); if(f && i>=0 && id!=="tarif" && id!=="recap") setTimeout(function(){f.focus({preventScroll:true});},60);
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  /* validations */
+  var reMail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  /* téléphone : longueur bornée selon le début du numéro (0 → 10 chiffres, sans 0 → 9, +indicatif → selon le pays) */
+  var PAYS = {"33":["France",9,9],"262":["La Réunion / Mayotte",9,9],"590":["Guadeloupe",9,9],"594":["Guyane",9,9],"596":["Martinique",9,9],"687":["Nouvelle-Calédonie",6,6],"689":["Polynésie française",8,8],
+    "32":["Belgique",8,9],"41":["Suisse",9,9],"352":["Luxembourg",6,11],"377":["Monaco",8,9],"34":["Espagne",9,9],"39":["Italie",6,11],"351":["Portugal",9,9],"49":["Allemagne",6,11],"44":["Royaume-Uni",10,10],"31":["Pays-Bas",9,9],"43":["Autriche",4,13],
+    "1":["États-Unis / Canada",10,10],"212":["Maroc",9,9],"213":["Algérie",8,9],"216":["Tunisie",8,8],"221":["Sénégal",9,9],"225":["Côte d'Ivoire",10,10]};
+  function cleanTel(v){ return v.replace(/[^\d+]/g,"").replace(/(?!^)\+/g,""); }
+  function analyseTel(v){
+    var t = cleanTel(v), d;
+    if(/^(\+|00)/.test(t)){
+      var p0 = /^00/.test(t) ? 2 : 0;
+      d = t.replace(/^(\+|00)/,"");
+      for(var n=3;n>=1;n--){ var cc=d.slice(0,n); if(d.length>=n && PAYS[cc]){ var nat=d.slice(n), z=/^0/.test(nat)?1:0; return {type:"intl",cc:cc,pays:PAYS[cc][0],nat:nat.slice(z),min:PAYS[cc][1],max:PAYS[cc][2]+z+n+p0,lenNat:PAYS[cc][2]}; } }
+      return {type:"intl",cc:d.slice(0,3),pays:"",nat:"",min:0,max:15+p0,inconnu:true,d:d};
+    }
+    d = t.replace(/\+/g,"");
+    if(/^0/.test(d)) return {type:"fr0",nat:d.slice(1),max:10};
+    if(d) return {type:"fr",nat:d,max:9};
+    return {type:"vide",max:10};
+  }
+  function borneTel(i){
+    var a = analyseTel(i.value), n = 0, out = "", c = i.selectionStart, avant = i.value.length;
+    for(var k=0;k<i.value.length;k++){ var ch=i.value[k]; if(!/[\d+]/.test(ch) || (ch==="+" && out.length)) continue; if(/\d/.test(ch)){ if(n>=a.max) continue; n++; } out+=ch; }
+    if(out!==i.value){ i.value=out; c=Math.max(0,c-(avant-out.length)); try{i.setSelectionRange(c,c);}catch(e){} }
+  }
+  function telOk(v){
+    var a = analyseTel(v);
+    if(a.type==="fr0" || a.type==="fr") return /^[1-9]\d{8}$/.test(a.nat);
+    if(a.type==="intl"){ if(a.inconnu) return a.d.length>=8 && a.d.length<=15; if(a.cc==="33") return /^[1-9]\d{8}$/.test(a.nat); return a.nat.length>=a.min && a.nat.length<=a.lenNat; }
+    return false;
+  }
+  function fmtTel(v){
+    var a = analyseTel(v);
+    if(!telOk(v)) return cleanTel(v);
+    if(a.type!=="intl" || a.cc==="33") return "0"+a.nat;
+    if(a.inconnu) return "+"+a.d;
+    return "+"+a.cc+a.nat;
+  }
+  function aideTel(v){
+    var a = analyseTel(v), reste;
+    if(a.type==="vide" || (a.type==="intl" && a.inconnu && a.d.length<4)) return "";
+    if(a.type==="fr0" || a.type==="fr" || (a.type==="intl" && a.cc==="33")){
+      reste = 9 - a.nat.length;
+      return "Numéro français (+33)"+(reste>0 ? " · encore "+reste+" chiffre"+(reste>1?"s":"") : " ✓");
+    }
+    if(a.inconnu) return "Numéro international (+"+a.d.slice(0,3)+"…) — vérifiez l'indicatif du pays";
+    reste = a.lenNat - a.nat.length;
+    return "Indicatif +"+a.cc+" ("+a.pays+")"+(a.nat.length<a.min ? " · encore "+(a.min-a.nat.length)+" chiffre"+(a.min-a.nat.length>1?"s":"") : " ✓");
+  }
+  function problem(id){
+    if(id==="tarif") return S.tarif ? "" : "x";
+    if(id==="identite"){ if(!S.civilite) return "Choisissez votre civilité."; if(!S.prenom.trim()) return "Indiquez votre ou vos prénom(s)."; if(!S.nom.trim()) return "Indiquez votre nom de famille."; return ""; }
+    if(id==="email"){ if(!reMail.test(S.email.trim())) return "Cette adresse e-mail semble incorrecte."; if(S.email2.trim() && !reMail.test(S.email2.trim())) return "La seconde adresse e-mail semble incorrecte."; return ""; }
+    if(id==="tel"){ if(!telOk(S.tel)) return "Saisissez un numéro valide (ex. 0612345678)."; if(S.tel2.trim() && !telOk(S.tel2)) return "Le second numéro semble incorrect."; return ""; }
+    if(id==="adresse") return S.adresse ? "" : "Sélectionnez une adresse dans la liste proposée.";
+    if(id==="parrain"){ if(!S.parraine) return "Indiquez si un adhérent vous a parrainé(e)."; if(S.parraine==="oui"){ if(!S.parrainPrenom.trim()) return "Indiquez le prénom de votre parrain ou marraine."; if(!S.parrainNom.trim()) return "Indiquez le nom de famille de votre parrain ou marraine."; } return ""; }
+    if(id==="parrainage") return S.parrainage ? "" : "Indiquez si le programme de parrainage vous intéresse.";
+    if(id==="reglement") return S.reglement ? "" : "Choisissez votre mode de règlement.";
+    return "";
+  }
+  function refresh(){ var id = FLOW[cur]; if(id) next.disabled = busy || !!problem(id); }
+
+  /* tarif + civilité */
+  $$("[data-tarif]").forEach(function(b){ b.onclick=function(){ S.tarif=b.dataset.tarif; sync(); }; });
+  $$("[data-civ]").forEach(function(b){ b.onclick=function(){ S.civilite=b.dataset.civ; sync(); }; });
+  $$("[data-parraine]").forEach(function(b){ b.onclick=function(){ S.parraine=b.dataset.parraine; $("#err-parrain").textContent=""; sync(); if(S.parraine==="oui") setTimeout(function(){ $("#parrainPrenom").focus({preventScroll:true}); },60); }; });
+  $$("[data-parrainage]").forEach(function(b){ b.onclick=function(){ S.parrainage=b.dataset.parrainage; $("#err-parrainage").textContent=""; sync(); }; });
+  $$("[data-reglement]").forEach(function(b){ b.onclick=function(){ if(busy) return; S.reglement=b.dataset.reglement; $("#err-reglement").textContent=""; sync(); label(); }; });
+  function sync(){
+    $$("[data-tarif]").forEach(function(b){ b.setAttribute("aria-checked", b.dataset.tarif===S.tarif); });
+    $$("[data-civ]").forEach(function(b){ b.setAttribute("aria-checked", b.dataset.civ===S.civilite); });
+    $$("[data-parraine]").forEach(function(b){ b.setAttribute("aria-checked", b.dataset.parraine===S.parraine); });
+    $$("[data-parrainage]").forEach(function(b){ b.setAttribute("aria-checked", b.dataset.parrainage===S.parrainage); });
+    $$("[data-reglement]").forEach(function(b){ b.setAttribute("aria-checked", b.dataset.reglement===S.reglement); });
+    $("#extra-parrain").classList.toggle("open", S.parraine==="oui");
+    refresh(); save();
+  }
+  /* champs texte */
+  ["prenom","nom","email","email2","tel","tel2","parrainPrenom","parrainNom"].forEach(function(k){
+    var i = $("#"+k); i.value = S[k]||"";
+    i.addEventListener("input",function(){ if(k==="tel"||k==="tel2") borneTel(i); if(k==="nom"||k==="parrainNom"){ var c=i.selectionStart; i.value=i.value.toUpperCase(); try{i.setSelectionRange(c,c);}catch(e){} } S[k]=i.value; i.classList.remove("bad"); $("#err-"+FLOW[cur]).textContent=""; refresh(); save(); });
+    var aide = $("#aide-"+k); if(aide){ var maj=function(){ var t=aideTel(i.value); aide.textContent=t; aide.hidden=!t; }; maj(); i.addEventListener("input",maj); }
+  });
+  /* fautes de frappe courantes dans le domaine de l'adresse e-mail (suggestion, non bloquant) */
+  var DOMAINES = ["gmail.com","hotmail.fr","hotmail.com","outlook.fr","outlook.com","live.fr","yahoo.fr","yahoo.com","orange.fr","wanadoo.fr","free.fr","sfr.fr","neuf.fr","laposte.net","icloud.com","me.com","bbox.fr","aol.com","gmx.fr","protonmail.com","proton.me"];
+  function dist(a,b){ var m=[],i,j; for(i=0;i<=a.length;i++){m[i]=[i];} for(j=0;j<=b.length;j++){m[0][j]=j;}
+    for(i=1;i<=a.length;i++) for(j=1;j<=b.length;j++) m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+    return m[a.length][b.length]; }
+  function suggestion(v){
+    var t=v.trim().toLowerCase(), k=t.lastIndexOf("@"); if(k<1) return "";
+    var dom=t.slice(k+1); if(!dom || DOMAINES.indexOf(dom)>=0) return "";
+    var best="", bd=3; DOMAINES.forEach(function(x){ var dd=dist(dom,x); if(dd<bd){bd=dd;best=x;} });
+    if(!best && !/\.[a-z]{2,}$/.test(dom)){ var base=dom.replace(/\.+$/,""); DOMAINES.forEach(function(x){ if(!best && x.split(".")[0]===base) best=x; }); }
+    return best ? t.slice(0,k+1)+best : "";
+  }
+  ["email","email2"].forEach(function(k){
+    var i=$("#"+k), box=$("#sugg-"+k);
+    function check(){ var s=suggestion(i.value); if(!s){ box.hidden=true; box.innerHTML=""; return; }
+      box.innerHTML='Vouliez-vous dire <strong></strong> ? <button type="button">Corriger</button>';
+      box.firstElementChild.textContent=s;
+      box.lastElementChild.onclick=function(){ i.value=s; S[k]=s; save(); box.hidden=true; refresh(); i.focus(); };
+      box.hidden=false; }
+    i.addEventListener("blur",check); i.addEventListener("input",function(){ if(!box.hidden) check(); });
+  });
+  $$("[data-extra]").forEach(function(b){ b.onclick=function(){ $("#"+b.dataset.extra).classList.add("open"); b.style.display="none"; var f=$("input",$("#"+b.dataset.extra)); f.focus(); }; });
+  if(S.email2){ $("#extra-email").classList.add("open"); $('[data-extra="extra-email"]').style.display="none"; }
+  if(S.tel2){ $("#extra-tel").classList.add("open"); $('[data-extra="extra-tel"]').style.display="none"; }
+
+  /* BAN — Base Adresse Nationale */
+  var AIX = {citycode:"13001", lat:"43.5035", lon:"5.4270"}; /* Aix-en-Provence ; biais centré sur Luynes */
+  var adr = $("#adr"), list = $("#adr-list"), ok = $("#adr-ok"), timer, ctl;
+  function setAdr(a){ S.adresse=a; ok.textContent = a ? a.label : ""; ok.classList.toggle("show",!!a); if(a) adr.value=a.label; refresh(); save(); }
+  if(S.adresse) setAdr(S.adresse);
+  function closeList(){ list.hidden=true; list.innerHTML=""; adr.setAttribute("aria-expanded","false"); }
+  adr.addEventListener("input",function(){
+    if(S.adresse){ setAdr(null); }
+    $("#err-adresse").textContent=""; clearTimeout(timer);
+    var q = adr.value.trim(); if(q.length<3){ closeList(); return; }
+    timer = setTimeout(function(){
+      if(ctl) ctl.abort(); ctl = new AbortController();
+      var my = ctl, base = "https://api-adresse.data.gouv.fr/search/?autocomplete=1&q="+encodeURIComponent(q);
+      function ban(extra){ return fetch(base+extra,{signal:my.signal}).then(function(r){return r.json();}).catch(function(){ return {features:[]}; }); }
+      /* 1) adresses d'Aix-en-Provence (code INSEE 13001, Luynes inclus), 2) adresses de toute la France avec léger biais géographique */
+      Promise.all([ ban("&limit=5&citycode="+AIX.citycode+"&lat="+AIX.lat+"&lon="+AIX.lon), ban("&limit=5&lat="+AIX.lat+"&lon="+AIX.lon) ])
+        .then(function(res){
+          if(my.signal.aborted) return;
+          var vus = {}, feats = [];
+          res[0].features.concat(res[1].features||[]).forEach(function(f){ var id=f.properties.id; if(!vus[id]){ vus[id]=1; feats.push(f); } });
+          feats = feats.slice(0,7);
+          list.innerHTML="";
+          feats.forEach(function(f){
+            var p=f.properties, li=document.createElement("li"), b=document.createElement("button");
+            b.type="button"; b.setAttribute("role","option");
+            b.innerHTML="<span></span><small></small>"; b.firstChild.textContent=p.name; b.lastChild.textContent=p.postcode+" "+p.city;
+            b.onclick=function(){ setAdr({label:p.label,rue:p.name,cp:p.postcode,ville:p.city,ban:p.id}); closeList(); };
+            li.appendChild(b); list.appendChild(li);
+          });
+          list.hidden = !list.children.length; adr.setAttribute("aria-expanded",String(!list.hidden));
+        });
+    },250);
+  });
+  adr.addEventListener("keydown",function(e){ if(e.key==="ArrowDown"&&!list.hidden){ e.preventDefault(); $("button",list).focus(); } });
+  list.addEventListener("keydown",function(e){ var b=document.activeElement; if(e.key==="ArrowDown"){e.preventDefault(); var n=b.parentNode.nextSibling; if(n)n.firstChild.focus();} if(e.key==="ArrowUp"){e.preventDefault(); var p=b.parentNode.previousSibling; (p?p.firstChild:adr).focus();} if(e.key==="Escape"){closeList();adr.focus();} });
+  document.addEventListener("click",function(e){ if(!e.target.closest(".ban")) closeList(); });
+
+  /* récapitulatif */
+  function buildRecap(){
+    var r = $("#recap"); r.innerHTML="";
+    var rows = [["Cotisation","tarif","Valable "+TARIFS[S.tarif].l],["Civilité","identite",S.civilite],["Prénom(s)","identite",S.prenom.trim()],["Nom","identite",S.nom.trim().toUpperCase()],["E-mail","email",S.email.trim()]];
+    if(S.email2.trim()) rows.push(["Autre e-mail","email",S.email2.trim()]);
+    rows.push(["Téléphone","tel",fmtTel(S.tel)]); if(S.tel2.trim()) rows.push(["Autre numéro","tel",fmtTel(S.tel2)]);
+    rows.push(["Adresse","adresse",S.adresse.label]);
+    rows.push(["Parrainé(e) par","parrain",S.parraine==="oui" ? S.parrainPrenom.trim()+" "+S.parrainNom.trim().toUpperCase() : "Non"]);
+    rows.push(["Programme de parrainage","parrainage",S.parrainage==="oui" ? "Intéressé(e)" : "Non merci"]);
+    rows.forEach(function(x){
+      var d=document.createElement("div"); d.className="recap__row";
+      d.innerHTML='<span class="recap__k"></span><span class="recap__v"><span></span><button type="button" class="recap__edit">Modifier</button></span>';
+      d.firstChild.textContent=x[0]; d.lastChild.firstChild.textContent=x[2];
+      d.lastChild.lastChild.onclick=function(){ show(x[1],true); };
+      r.appendChild(d);
+    });
+    $("#total").textContent = TARIFS[S.tarif].p;
+  }
+
+  /* navigation */
+  function go(){
+    var id = FLOW[cur]; if(!id || busy) return;
+    var p = problem(id);
+    if(p){ var e=$("#err-"+id); if(e) e.textContent=p; return; }
+    if(id==="reglement" && S.reglement==="cb") return pay();
+    if(id==="depot") return deposer();
+    var nx = FLOW[cur+1]; if(nx==="recap") buildRecap(); show(nx);
+  }
+  /* libellé du bouton principal selon l'écran */
+  function label(){
+    var id = FLOW[cur]; if(!id || busy) return;
+    if(id==="reglement" && S.reglement==="cb") next.textContent = "Payer "+TARIFS[S.tarif].p+" 🔒";
+    else if(id==="depot") next.textContent = "Valider mon adhésion";
+    else next.textContent = "Continuer";
+  }
+  /* écran de dépôt espèces / chèque */
+  function buildDepot(){
+    var esp = S.reglement==="especes", nom = S.prenom.trim()+" "+S.nom.trim().toUpperCase();
+    $("#depot-h").textContent = esp ? "Déposez votre règlement en espèces" : "Déposez votre chèque";
+    $("#depot-txt").textContent = esp
+      ? "Déposez le montant de votre cotisation en espèces au siège du CIQ Luynes en action, en précisant bien votre nom."
+      : "Déposez votre chèque bancaire au siège du CIQ Luynes en action.";
+    $("#depot-montant").textContent = TARIFS[S.tarif].p+(esp?" en espèces":" par chèque");
+    $("#depot-nom").textContent = nom;
+    $("#depot-nom-box").style.display = esp ? "" : "none";
+  }
+  next.onclick = go; prev.onclick = function(){ if(cur>0) show(FLOW[cur-1],true); };
+  document.addEventListener("keydown",function(e){ if(e.key==="Enter" && e.target.tagName==="INPUT" && e.target.id!=="adr"){ e.preventDefault(); go(); } });
+
+  /* paiement HelloAsso via Power Automate */
+  function post(payload){
+    return fetch(FLOW_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(payload)})
+      .then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ j._status=r.status; return j; }); });
+  }
+  function payload(){ return {action:"commande",reglement:S.reglement||"cb",tarif:S.tarif,civilite:S.civilite,prenom:S.prenom.trim(),nom:S.nom.trim().toUpperCase(),email:S.email.trim(),email2:S.email2.trim(),tel:fmtTel(S.tel),tel2:S.tel2.trim()?fmtTel(S.tel2):"",adresse:S.adresse,parraine:S.parraine,parrainPrenom:S.parraine==="oui"?S.parrainPrenom.trim():"",parrainNom:S.parraine==="oui"?S.parrainNom.trim().toUpperCase():"",parrainage:S.parrainage}; }
+  function pay(){
+    var e=$("#err-reglement"); e.textContent="";
+    if(FLOW_URL.indexOf("http")!==0){ e.textContent="Le paiement n'est pas encore configuré (URL du flux manquante)."; return; }
+    startLoading("Paiement en cours…"); save();
+    post(payload()).then(function(j){
+      if(!j.url) throw new Error("no url");
+      return endLoading("Redirection vers HelloAsso…").then(function(){ window.location.href=j.url; });
+    }).catch(function(){ resetLoading(); e.textContent="Impossible de lancer le paiement pour le moment. Réessayez ou contactez ciq@13080.fr."; });
+  }
+  /* espèces / chèque : enregistrement + e-mail récapitulatif */
+  function deposer(){
+    var e=$("#err-depot"); e.textContent="";
+    if(FLOW_URL.indexOf("http")!==0){ e.textContent="L'enregistrement n'est pas encore configuré (URL du flux manquante)."; return; }
+    startLoading("Enregistrement en cours…"); save();
+    var lien = (S.parrainage==="oui" && S.prenom.trim() && S.nom.trim()) ? parrainLink() : "";
+    var esp = S.reglement==="especes", montant = TARIFS[S.tarif].p;
+    post(payload()).then(function(j){
+      if(j._status!==200 || !j.enregistre) throw new Error("ko");
+      try{ localStorage.removeItem(KEY); }catch(x){}
+      return endLoading("Adhésion enregistrée ✓").then(function(){ return j; });
+    }).then(function(j){
+      resetLoading();
+      $("#done-emoji").textContent="📝";
+      $("#done-h").textContent="Adhésion enregistrée !";
+      $("#done-txt").textContent = (j.envoye
+        ? "Un e-mail récapitulatif vient d'être envoyé à "+(j.mail||"votre adresse")+". "
+        : "Votre demande est bien enregistrée, mais l'e-mail récapitulatif n'a pas pu être envoyé à "+(j.mail||"votre adresse")+" : elle est peut-être erronée. Pas d'inquiétude, le CIQ a bien reçu votre demande et vous recontactera. ")
+        + "N'oubliez pas de déposer "+(esp ? montant+" en espèces, en précisant bien votre nom," : "votre chèque de "+montant)
+        + " au siège du CIQ : 9 Allée de Lodena, Luynes, 13080 Aix-en-Provence. Votre adhésion sera validée dès réception.";
+      showShare(lien); show("done");
+    }).catch(function(){ resetLoading(); e.textContent="Impossible d'enregistrer votre adhésion pour le moment. Réessayez ou contactez ciq@13080.fr."; });
+  }
+
+  $("#chip-edit").onclick=function(){ show("tarif",true); };
+
+  /* lien de parrainage */
+  var PAGE_URL = "https://ciq.13080.fr/adherer/demarches";
+  /* le nom est placé après « # » : cette partie de l'adresse n'est jamais envoyée à un serveur */
+  function parrainLink(){ return PAGE_URL+"#parrain_prenom="+encodeURIComponent(S.prenom.trim())+"&parrain_nom="+encodeURIComponent(S.nom.trim().toUpperCase()); }
+  function showShare(url){
+    if(!url || url.indexOf("http")!==0) return;
+    var msg = "J'ai adhéré au CIQ Luynes en action, l'association qui porte la voix des habitants de Luynes. Rejoignez-nous vous aussi avec mon lien de parrainage : ";
+    $("#share-url").value = url;
+    $("#share-mail").href = "mailto:?subject="+encodeURIComponent("Rejoignez le CIQ Luynes en action")+"&body="+encodeURIComponent(msg+url);
+    $("#share-sms").href = "sms:?&body="+encodeURIComponent(msg+url);
+    $("#share-wa").href = "https://wa.me/?text="+encodeURIComponent(msg+url);
+    var nat = $("#share-native");
+    if(navigator.share){ nat.hidden=false; nat.onclick=function(){ navigator.share({title:"CIQ Luynes en action",text:msg,url:url}).catch(function(){}); }; }
+    $("#share-copy").onclick=function(){
+      var b=this, done=function(){ b.textContent="Copié ✓"; setTimeout(function(){b.textContent="Copier";},2000); };
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done,function(){ $("#share-url").select(); }); }
+      else { $("#share-url").select(); try{ document.execCommand("copy"); done(); }catch(e){} }
+    };
+    $("#share").hidden = false;
+  }
+
+  /* nettoyage de l'URL : retire les paramètres une fois lus */
+  function cleanUrl(){ try{ history.replaceState(null,"",location.pathname); }catch(e){} }
+
+  /* retour de HelloAsso */
+  var P0 = window.CIQ_PARAMS || {search:location.search, hash:location.hash};
+  var q = new URLSearchParams(P0.search), h = new URLSearchParams((P0.hash||"").replace(/^#/,""));
+  var type = q.get("type"), cid = q.get("checkoutIntentId");
+  $("#retry").onclick=function(){ if(S.adresse&&S.tarif&&S.email&&!problem("parrain")&&!problem("parrainage")){ buildRecap(); show("recap"); } else show("tarif"); };
+  function init(){
+    if(type==="return" && cid){
+      if(q.get("code") && q.get("code")!=="succeeded"){ cleanUrl(); return show("cancel"); }
+      var doneKey = "ciq_done_"+cid, already=false; try{already=localStorage.getItem(doneKey);}catch(e){}
+      if(already){ cleanUrl(); showShare(already); return show("done"); }
+      show("wait");
+      var body = Object.assign(payload(),{action:"confirmer",checkoutIntentId:cid});
+      var lien = (S.parrainage==="oui" && S.prenom.trim() && S.nom.trim()) ? parrainLink() : "";
+      post(body).then(function(j){
+        cleanUrl();
+        if(j.envoye){ try{localStorage.setItem(doneKey,lien||"1"); localStorage.removeItem(KEY);}catch(e){} showShare(lien); $("#done-txt").textContent="Votre paiement est confirmé et un e-mail de confirmation vient d'être envoyé à "+(j.mail||"votre adresse")+". Votre dossier va être traité par notre équipe : vous serez informé(e) par e-mail dès qu'il sera traité ou mis à jour."; show("done"); }
+        else if(j.paye){ showShare(lien); $("#done-txt").textContent="Votre paiement est bien confirmé. L'e-mail de confirmation n'a pas pu être envoyé à "+(j.mail||"votre adresse")+" : elle est peut-être erronée. Pas d'inquiétude, le CIQ a bien reçu votre adhésion et vous recontactera rapidement."; show("done"); }
+        else { $("#cancel-h").textContent="Paiement non constaté"; $("#cancel-txt").textContent="Nous n'avons pas pu constater votre paiement. S'il a été débité, contactez-nous : ciq@13080.fr."; show("cancel"); }
+      }).catch(function(){
+        cleanUrl();
+        $("#cancel-h").textContent="Vérification impossible"; $("#cancel-txt").textContent="Votre paiement a peut-être abouti. Écrivez-nous à ciq@13080.fr et nous vérifierons."; show("cancel");
+      });
+      return;
+    }
+    if(type==="back"||type==="error"){
+      cleanUrl();
+      if(type==="error"){ $("#cancel-h").textContent="Le paiement a échoué"; }
+      return show("cancel");
+    }
+    var pp = (h.get("parrain_prenom")||q.get("parrain_prenom")||"").trim().slice(0,80), pn = (h.get("parrain_nom")||q.get("parrain_nom")||"").trim().toUpperCase().slice(0,80);
+    if(pp && pn){
+      S.parraine="oui"; S.parrainPrenom=pp; S.parrainNom=pn;
+      $("#parrainPrenom").value=pp; $("#parrainNom").value=pn;
+      try{ sessionStorage.setItem("ciq_invite",pp+" "+pn); }catch(e){}
+      save();
+    }
+    var inv=""; try{ inv=sessionStorage.getItem("ciq_invite")||""; }catch(e){}
+    if(inv && S.parraine==="oui"){ $("#invite-txt").textContent="Vous êtes invité(e) par "+S.parrainPrenom.trim()+" "+S.parrainNom.trim().toUpperCase(); $("#invite").hidden=false; }
+    var t = q.get("tarif");
+    if(t && Object.prototype.hasOwnProperty.call(TARIFS,t)){ S.tarif=t; cleanUrl(); sync(); return show("identite"); }
+    cleanUrl(); sync(); show("tarif");
+  }
+  init();
+})();
+</script>
+</body>
+</html>
