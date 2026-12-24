@@ -396,6 +396,13 @@
   .ls-photos{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
   .ls-photos figure{ margin:0; max-width:460px; }
   .ls-photos img{ display:block; width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:8px; background:rgba(36,46,99,.07); }
+  .ls-photo{ display:block; width:100%; padding:0; border:0; background:none; border-radius:8px; cursor:zoom-in; }
+  .ls-photo:focus-visible{ outline:3px solid var(--gold-dark); outline-offset:3px; }
+  .ls-zoom{ margin:auto; padding:0; border:0; background:none; color:var(--white); max-width:94vw; max-height:94vh; overflow:visible; }
+  .ls-zoom::backdrop{ background:rgba(18,23,52,.88); }
+  .ls-zoom img{ display:block; max-width:94vw; max-height:80vh; width:auto; height:auto; margin:0 auto; border-radius:8px; }
+  .ls-zoom p{ margin:12px 0 0; text-align:center; font-size:15px; line-height:1.5; color:var(--white); }
+  .ls-zoom__close{ display:block; margin:0 0 10px auto; width:44px; height:44px; border:0; border-radius:50%; background:var(--white); color:var(--navy); font-size:28px; line-height:1; cursor:pointer; }
   .ls-photos figcaption{ margin-top:8px; font-size:14px; line-height:1.5; color:var(--navy-muted-on-white); }
   .ls-detail__actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
   .ls-notfound{ padding:36px 24px; text-align:center; }
@@ -693,7 +700,8 @@ window.LS_DOSSIERS = [
   "photos": [
    {
     "src": "https://lynx.13080.fr/upload/2026/11/15/20261115185721-ca455e00.webp",
-    "alt": "Conseil de quartier de Luynes, novembre 2026"
+    "alt": "Conseil de quartier de Luynes, novembre 2026",
+    "pdf": "score-photos/20261115185721-ca455e00.jpg"
    }
   ]
  },
@@ -780,7 +788,8 @@ window.LS_DOSSIERS = [
   "photos": [
    {
     "src": "https://lynx.13080.fr/upload/2026/11/30/20261130142925-bf14b932.webp",
-    "alt": "Panneau annonçant le stationnement payant, place du marché"
+    "alt": "Panneau annonçant le stationnement payant, place du marché",
+    "pdf": "score-photos/20261130142925-bf14b932.jpg"
    }
   ]
  },
@@ -1299,7 +1308,8 @@ window.LS_DOSSIERS = [
   "photos": [
    {
     "src": "https://lynx.13080.fr/upload/2026/09/18/20260918230310-0e7aead2.webp",
-    "alt": "Réunion du 18 septembre 2026 avec les riverains"
+    "alt": "Réunion du 18 septembre 2026 avec les riverains",
+    "pdf": "score-photos/20260918230310-0e7aead2.jpg"
    }
   ]
  },
@@ -1631,11 +1641,13 @@ window.LS_DOSSIERS = [
   "photos": [
    {
     "src": "https://lynx.13080.fr/upload/2026/12/19/20261219153727-c06e0f9f.webp",
-    "alt": "Bonbonnes de protoxyde d'azote abandonnées place du marché, décembre 2026"
+    "alt": "Bonbonnes de protoxyde d'azote abandonnées place du marché, décembre 2026",
+    "pdf": "score-photos/20261219153727-c06e0f9f.jpg"
    },
    {
     "src": "https://lynx.13080.fr/upload/2026/12/13/20261213195605-2c1e5ef1.webp",
-    "alt": "Ancienne ferme de la route de Marseille en cours de mise en sécurité, décembre 2026"
+    "alt": "Ancienne ferme de la route de Marseille en cours de mise en sécurité, décembre 2026",
+    "pdf": "score-photos/20261213195605-2c1e5ef1.jpg"
    }
   ]
  },
@@ -1922,7 +1934,7 @@ window.LS_DOSSIERS = [
 
     if (d.photos && d.photos.length) secs.push(sec("Photos", '<div class="ls-photos">' +
       d.photos.map(function (p) {
-        return '<figure><a href="' + esc(p.src) + '" target="_blank" rel="noopener"><img src="' + esc(p.src) + '" alt="' + esc(p.alt) + '" loading="lazy" decoding="async"></a><figcaption>' + esc(p.alt) + '</figcaption></figure>';
+        return '<figure><button type="button" class="ls-photo" aria-label="Agrandir la photo : ' + esc(p.alt) + '"><img src="' + esc(p.src) + '" alt="' + esc(p.alt) + '" loading="lazy" decoding="async"></button><figcaption>' + esc(p.alt) + '</figcaption></figure>';
       }).join("") + '</div>'));
 
     app.innerHTML =
@@ -1941,6 +1953,10 @@ window.LS_DOSSIERS = [
         '<button type="button" class="btn btn--accent" id="ls-pdf1">' + ICON_DL + 'Fiche PDF</button>' +
         '<button type="button" class="btn btn--outline-navy" id="ls-xlsx1">' + ICON_DL + 'Excel</button>' +
       '</div>';
+
+    Array.prototype.forEach.call(app.querySelectorAll(".ls-photo"), function (b, i) {
+      b.addEventListener("click", function () { openPhoto(d.photos[i]); });
+    });
 
     var btn = document.getElementById("ls-follow");
     function paint() {
@@ -1964,6 +1980,28 @@ window.LS_DOSSIERS = [
     });
     document.getElementById("ls-pdf1").addEventListener("click", function () { exportPdf([d], this); });
     document.getElementById("ls-xlsx1").addEventListener("click", function () { exportXlsx([d], this); });
+  }
+
+  /* ---------- Photo agrandie ---------- */
+  var zoom = null;
+  function openPhoto(p) {
+    if (!zoom) {
+      zoom = document.createElement("dialog");
+      zoom.className = "ls-zoom";
+      zoom.innerHTML = '<button type="button" class="ls-zoom__close" aria-label="Fermer">×</button><img alt=""><p></p>';
+      document.body.appendChild(zoom);
+      zoom.addEventListener("click", function (ev) {
+        if (ev.target === zoom || ev.target.closest(".ls-zoom__close")) zoom.close();
+      });
+      zoom.addEventListener("close", function () { document.documentElement.style.overflow = ""; });
+      window.addEventListener("hashchange", function () { if (zoom.open) zoom.close(); });
+    }
+    var img = zoom.querySelector("img");
+    img.src = p.src; img.alt = p.alt;
+    zoom.querySelector("p").textContent = p.alt;
+    zoom.setAttribute("aria-label", p.alt);
+    document.documentElement.style.overflow = "hidden";
+    zoom.showModal();
   }
   function sec(title, html) { return '<section class="ls-sec"><h2>' + esc(title) + '</h2>' + html + '</section>'; }
 
@@ -2101,6 +2139,10 @@ window.LS_DOSSIERS = [
     '.pdf-item{display:grid;grid-template-columns:22px 1fr;gap:6px;font-size:14.5px;line-height:1.6;margin-bottom:6px;color:' + NAVY + ';}' +
     '.pdf-item b{font-weight:700;}' +
     '.pdf-hist{display:grid;grid-template-columns:100px 1fr;gap:12px;font-size:14.5px;line-height:1.6;margin-bottom:6px;color:' + NAVY + ';}' +
+    '.pdf-photos{display:flex;gap:16px;align-items:flex-start;}' +
+    '.pdf-photo{width:310px;}' +
+    '.pdf-photo img{display:block;border-radius:6px;}' +
+    '.pdf-photo span{display:block;margin-top:6px;font-size:12px;line-height:1.45;color:' + MUTED + ';}' +
     '.pdf-hist b{color:' + GOLD_DARK + ';font-weight:700;}' +
     '.pdf-chips{font-size:0;line-height:0;}' +
     '.pdf-chip{display:inline-flex;align-items:center;vertical-align:top;margin:0 8px 6px 0;height:28px;line-height:1;background:#EEEFF4;color:' + NAVY + ';border-radius:14px;padding:0 14px;font-size:14px;font-weight:500;white-space:nowrap;}' +
@@ -2163,8 +2205,16 @@ window.LS_DOSSIERS = [
     section("Historique des décisions", (d.decision_history || []).map(function (h) {
       return '<div class="pdf-hist"><b>' + esc(fmtNum(h.date)) + '</b><span>' + esc(h.text) + '</span></div>';
     }));
+    // Photos par rangées de deux. Copies locales : lynx n'autorise pas la lecture de ses images par le PDF.
+    var ph = (d.photos || []).filter(function (p) { return PDF_IMG[p.pdf]; });
+    var rows = [];
+    for (var k = 0; k < ph.length; k += 2) rows.push('<div class="pdf-photos">' + ph.slice(k, k + 2).map(function (p) {
+      var im = PDF_IMG[p.pdf], z = Math.min(310 / im.naturalWidth, 260 / im.naturalHeight);
+      return '<div class="pdf-photo"><img src="' + esc(im.src) + '" alt="" style="width:' + Math.round(im.naturalWidth * z) + 'px;height:' + Math.round(im.naturalHeight * z) + 'px"><span>' + esc(p.alt) + '</span></div>';
+    }).join("") + '</div>');
     if (d.intervenants && d.intervenants.length)
       section("Intervenants impliqués", ['<div class="pdf-chips">' + d.intervenants.map(function (i) { return '<span class="pdf-chip">' + esc(i) + '</span>'; }).join("") + '</div>']);
+    section("Photos", rows);
     return b;
   }
 
@@ -2215,6 +2265,21 @@ window.LS_DOSSIERS = [
     })).then(function () { return document.fonts.ready; });
   }
 
+  var PDF_IMG = {};
+  // Une photo qui ne charge pas est laissée de côté : le PDF sort quand même.
+  function photosReady(list) {
+    var todo = [];
+    list.forEach(function (d) { (d.photos || []).forEach(function (p) { if (p.pdf && !PDF_IMG[p.pdf]) todo.push(p.pdf); }); });
+    return Promise.all(todo.map(function (u) {
+      return new Promise(function (ok) {
+        var im = new Image();
+        im.onload = function () { PDF_IMG[u] = im; ok(); };
+        im.onerror = function () { ok(); };
+        im.src = u;
+      });
+    }));
+  }
+
   function exportPdf(list, btn) {
     if (!list.length) return;
     var label = btn.innerHTML;
@@ -2226,7 +2291,7 @@ window.LS_DOSSIERS = [
     stage.innerHTML = "<style>" + PDF_CSS + "</style>";
     document.body.appendChild(stage);
 
-    Promise.all([loadScript(LIB.jspdf), loadScript(LIB.h2c), fontsReady()]).then(function () {
+    Promise.all([loadScript(LIB.jspdf), loadScript(LIB.h2c), fontsReady(), photosReady(list)]).then(function () {
       var now = new Date();
       var pages = [];
       if (list.length > 1) pages.push(layoutCover(stage, list, now));
