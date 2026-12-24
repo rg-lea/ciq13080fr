@@ -393,6 +393,10 @@
   .ls-timeline__date{ display:block; font-weight:700; color:var(--gold-dark); font-size:14.5px; margin-bottom:2px; }
   .ls-chips{ display:flex; flex-wrap:wrap; gap:8px; }
   .ls-chip{ background:rgba(36,46,99,.07); color:var(--navy); border-radius:999px; padding:6px 14px; font-size:14px; font-weight:500; }
+  .ls-photos{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+  .ls-photos figure{ margin:0; max-width:460px; }
+  .ls-photos img{ display:block; width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:8px; background:rgba(36,46,99,.07); }
+  .ls-photos figcaption{ margin-top:8px; font-size:14px; line-height:1.5; color:var(--navy-muted-on-white); }
   .ls-detail__actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
   .ls-notfound{ padding:36px 24px; text-align:center; }
 
@@ -485,7 +489,7 @@
 </footer>
 
 <script>
-/* Dossiers Luynes'Score : export du 21/11/2026, injecté tel quel. */
+/* Dossiers Luynes'Score : mis à jour le 24/12/2026. */
 window.LS_DOSSIERS = [
  {
   "name": "Relations de la Ville avec le CIQ Luynes en action",
@@ -496,19 +500,30 @@ window.LS_DOSSIERS = [
   "tendance": "neutral",
   "start_year": "",
   "description": "Ce dossier suit les relations entre la Ville et le CIQ Luynes en action. Il s'agit des relations que nous entretenons avec les élus de la Ville : échanges, rencontres et suivi des sujets du quartier.",
-  "current_situation": "Nous attendons de savoir comment s'articule la répartition des missions entre l'élu titulaire délégué à notre quartier et sa suppléante : comment ils sont, ou vont être, organisés pour assurer le suivi du quartier et répondre à nos sollicitations.",
+  "current_situation": "Après une première demande le 12 avril 2026 et deux relances, le CIQ a rencontré l'adjoint de quartier le 22 octobre 2026, plus d'un an après le rendez-vous précédent. Les deux suivants, les 3 et 15 décembre, n'ont pas eu lieu : l'élu était absent au premier, le second a été annulé.\nLe CIQ demande des rencontres au moins trimestrielles et un suivi écrit des engagements.",
   "next_steps": [
    {
-    "text": "Remettre en route le principe de rendez-vous réguliers avec l'élu délégué à notre quartier et sa suppléante, pour suivre ensemble l'avancement des dossiers.",
+    "text": "Rétablir un dialogue régulier avec la Ville, avec un suivi écrit et daté des engagements",
     "done": false
    }
   ],
-  "actions_done": [],
+  "actions_done": [
+   {
+    "text": "Demande de rendez-vous à l'adjoint de quartier le 12 avril 2026, relancée le 12 mai et le 29 septembre 2026",
+    "done": true
+   },
+   {
+    "text": "Rendez-vous avec l'adjoint de quartier le 22 octobre 2026",
+    "done": true
+   }
+  ],
   "decision_history": [],
-  "intervenants": [],
+  "intervenants": [
+   "Mairie d'Aix-en-Provence"
+  ],
   "followers": 0,
   "created_date": "2026-10-20T19:56:00",
-  "updated_date": "2026-10-20T20:00:00"
+  "updated_date": "2026-12-24T22:00:00"
  },
  {
   "name": "Offre sportive à Luynes",
@@ -518,12 +533,16 @@ window.LS_DOSSIERS = [
   "score": "C",
   "tendance": "degrading",
   "start_year": "2026",
-  "description": "Constat partagé par de nombreux Luynois : l'offre sportive sur le quartier reste faible. Le soutien public est quasi exclusivement orienté vers certaines associations établies, sans accompagnement réel pour les nouvelles structures. Aucune démarche de développement de l'offre n'est engagée.",
-  "current_situation": "Faiblesse de l'offre sportive à Luynes. Soutien quasi exclusif accordé à certaines associations déjà en place, sans aide aux nouvelles associations. Absence de développement de l'offre sportive sur le quartier.",
+  "description": "Des habitants jugent l'offre sportive du quartier limitée et regrettent le manque d'accompagnement des nouvelles associations.",
+  "current_situation": "Aucune démarche de développement de l'offre sportive n'est connue à ce jour. Le CIQ demande une meilleure ouverture des équipements existants à d'autres usages associatifs.",
   "next_steps": [],
   "actions_done": [
    {
     "text": "Ouverture du dossier en 2026 sur la base des retours d'habitants",
+    "done": true
+   },
+   {
+    "text": "Équipements sportifs abordés lors du rendez-vous avec l'adjoint de quartier le 22 octobre 2026",
     "done": true
    }
   ],
@@ -533,7 +552,7 @@ window.LS_DOSSIERS = [
   ],
   "followers": 0,
   "created_date": "2026-10-19T20:28:00",
-  "updated_date": "2026-10-19T20:42:00"
+  "updated_date": "2026-12-24T22:00:00"
  },
  {
   "name": "Médiabus / Bibliobus à Luynes",
@@ -542,17 +561,26 @@ window.LS_DOSSIERS = [
   "status": "open",
   "score": "C",
   "tendance": "degrading",
-  "start_year": "2026",
-  "description": "Pendant longtemps, Luynes bénéficiait du Médiabus (ou bibliobus) : un véhicule emblématique qui proposait les services des bibliothèques Méjanes d'Aix-en-Provence aux différents quartiers et villages. Il satisfaisait de nombreux usagers (enfants, adolescents, adultes). Depuis plusieurs années, l'emplacement destiné au Médiabus à Luynes (Place de la Libération, face à la Mairie annexe) reste inoccupé. L'explication donnée à l'époque : conduire l'engin exigeait un permis poids lourd, mais aucun agent ne le possédait. En conséquence, le service a été suspendu partout à Aix-en-Provence.",
-  "current_situation": "Par l'arrêté n°A2026-2700 du 25 août 2026, la Ville d'Aix-en-Provence abroge intégralement trois précédents arrêtés (2014, 2016 et 2022) qui réglementaient onze emplacements de stationnement réservés au Médiabus dans divers quartiers. Cette décision abandonne manifestement le service du Médiabus Aixois. Actuellement, les Luynois se déplacent au centre-ville d'Aix-en-Provence, au Jas de Bouffan ou aux Milles pour emprunter, restituer ou consulter des ressources. Le CIQ Luynes en action souhaite qu'une solution de substitution soit diligentée, à l'image du point lecture inauguré à Puyricard en 2025. C'est ce qui a été défendu lors du rendez-vous avec Madame le Maire le 21 juin 2025 : tout est une question de volonté !",
-  "next_steps": [],
+  "start_year": "2023",
+  "description": "Pendant longtemps, le Médiabus (ou bibliobus) a proposé à Luynes les services des bibliothèques Méjanes d'Aix-en-Provence, pour les enfants, les adolescents et les adultes. Son emplacement, place de la Libération, face à la Mairie annexe, est inoccupé depuis plusieurs années. L'explication donnée à l'époque : conduire l'engin exigeait un permis poids lourd, qu'aucun agent ne possédait.",
+  "current_situation": "Le Médiabus ne dessert plus Luynes. L'arrêté du 25 août 2026, qui supprime ses emplacements de stationnement réservés dans la ville, confirme l'abandon du service. Les Luynois doivent se rendre au centre-ville, au Jas de Bouffan ou aux Milles pour emprunter ou consulter des documents.\nLe CIQ continue de demander une solution de proximité, comme le point lecture ouvert à Puyricard en 2025.",
+  "next_steps": [
+   {
+    "text": "Obtenir une solution de lecture publique de proximité à Luynes",
+    "done": false
+   }
+  ],
   "actions_done": [
    {
-    "text": "Rendez-vous avec Madame le Maire le 21 juin 2025 : défense du retour d'une solution de lecture à Luynes",
+    "text": "Pétition pour le retour du Médiabus à Luynes, ouverte en avril 2023",
     "done": true
    },
    {
-    "text": "Suite à notre article web, courrier adressé au Maire pour renouveler la demande",
+    "text": "Rendez-vous avec Madame le Maire le 21 mai 2025 : défense du retour d'une solution de lecture à Luynes",
+    "done": true
+   },
+   {
+    "text": "Courrier adressé au Maire en septembre 2026 pour renouveler la demande",
     "done": true
    }
   ],
@@ -568,7 +596,7 @@ window.LS_DOSSIERS = [
   ],
   "followers": 0,
   "created_date": "2026-10-19T20:28:00",
-  "updated_date": "2026-10-19T20:41:00"
+  "updated_date": "2026-12-24T22:00:00"
  },
  {
   "name": "Propreté et entretien du village",
@@ -579,16 +607,28 @@ window.LS_DOSSIERS = [
   "tendance": "degrading",
   "start_year": "2022",
   "description": "Besoin d'entretien plus régulier : balayage, végétation, trottoirs parfois impraticables. Certains secteurs se dégradent rapidement.",
-  "current_situation": "Sous l'ancienne mandature, les relations avec le service de la propreté urbaine avaient très favorablement progressé, aboutissant en 2022-2023 à une réorganisation jugée positive de l'entretien du quartier. Avec la nouvelle mandature, c'est l'inverse : la relation sur ce dossier est hautement dégradée. Végétation non maîtrisée, manque de réponse sur le planning d'intervention.",
+  "current_situation": "Après une nette amélioration en 2022-2023, la relation avec le service de la propreté urbaine s'est fortement dégradée. Le planning d'intervention demandé n'a pas été transmis.\nEn septembre 2026, le CIQ a constaté à l'espace Ughetti des corbeilles saturées, des déchets au sol, des équipements abîmés et une végétation mal maîtrisée. En novembre, un signalement avenue François Vidal a été clôturé en moins d'une journée, alors que les déchets étaient toujours là 24 jours plus tard.",
   "next_steps": [
    {
-    "text": "En attente d'un calendrier prévisionnel des prochaines interventions à Luynes",
+    "text": "Obtenir un calendrier prévisionnel des interventions à Luynes",
+    "done": false
+   },
+   {
+    "text": "Obtenir une coordination claire des services chargés de l'entretien de l'espace Ughetti",
     "done": false
    }
   ],
   "actions_done": [
    {
     "text": "Discussions régulières en 2023 avec le service de la propreté urbaine, ayant abouti à une meilleure réorganisation de l'entretien de notre quartier depuis",
+    "done": true
+   },
+   {
+    "text": "Constat sur place à l'espace Ughetti et alerte publique en septembre 2026",
+    "done": true
+   },
+   {
+    "text": "Suivi pendant 24 jours d'un signalement clôturé sans nettoyage, en novembre et décembre 2026",
     "done": true
    }
   ],
@@ -607,7 +647,7 @@ window.LS_DOSSIERS = [
   ],
   "followers": 0,
   "created_date": "2026-10-01T11:10:00",
-  "updated_date": "2026-10-19T20:40:00"
+  "updated_date": "2026-12-24T22:00:00"
  },
  {
   "name": "Concertation des Luynois",
@@ -617,9 +657,14 @@ window.LS_DOSSIERS = [
   "score": "B",
   "tendance": "neutral",
   "start_year": "2023",
-  "description": "Plusieurs habitants expriment le besoin d'être réellement associés aux décisions. Attente d'être écoutés et de voir des suites concrètes aux remarques transmises. Un sentiment de plus en plus répandu : Luynes serait traitée en \"deuxième zone\" par rapport à d'autres communes de la Métropole, avec des délais de réponse et d'action sensiblement plus longs. Les Luynois rencontrent une réelle difficulté à rencontrer les élus et les décideurs ; le dialogue est de mauvaise qualité et très insuffisant.",
-  "current_situation": "Conseil de quartier une fois par an, ouvert aux seuls présidents de certaines associations. Sentiment de concertation incomplète. Les habitants éprouvent une grande difficulté à rencontrer les élus et les décideurs. Le dialogue est de mauvaise qualité et très insuffisant.",
-  "next_steps": [],
+  "description": "Plusieurs habitants expriment le besoin d'être réellement associés aux décisions. Attente d'être écoutés et de voir des suites concrètes aux remarques transmises. Un sentiment de plus en plus répandu : Luynes serait traitée en \"deuxième zone\" par rapport à d'autres secteurs de la Métropole, avec des délais de réponse et d'action sensiblement plus longs. Les Luynois rencontrent une réelle difficulté à rencontrer les élus et les décideurs ; le dialogue est de mauvaise qualité et très insuffisant.",
+  "current_situation": "Le conseil de quartier se réunit une fois par an, avec des participants limités. Les ateliers sur les mobilités ont permis de vrais échanges, mais leur restitution se fait attendre.\nEn 2026, la suppression d'arrêts de la ligne 11 et le stationnement payant sont apparus sans consultation préalable des habitants.",
+  "next_steps": [
+   {
+    "text": "Obtenir la présentation de tout projet concernant Luynes avant sa mise en œuvre",
+    "done": false
+   }
+  ],
   "actions_done": [
    {
     "text": "Sondages et études en ligne réguliers par Luynois en Action",
@@ -632,6 +677,10 @@ window.LS_DOSSIERS = [
    {
     "text": "Réflexion amorcée sur un cadre de concertation",
     "done": true
+   },
+   {
+    "text": "Consultation des adhérents avant le conseil de quartier du 5 novembre 2026, avec transmission des contributions aux élus",
+    "done": true
    }
   ],
   "decision_history": [],
@@ -640,7 +689,13 @@ window.LS_DOSSIERS = [
   ],
   "followers": 0,
   "created_date": "2026-09-29T14:05:00",
-  "updated_date": "2026-10-19T20:29:00"
+  "updated_date": "2026-12-24T22:00:00",
+  "photos": [
+   {
+    "src": "https://lynx.13080.fr/upload/2026/11/15/20261115185721-ca455e00.webp",
+    "alt": "Conseil de quartier de Luynes, novembre 2026"
+   }
+  ]
  },
  {
   "name": "Avenue Henri Rodari",
@@ -650,8 +705,8 @@ window.LS_DOSSIERS = [
   "score": "C",
   "tendance": "degrading",
   "start_year": "2023",
-  "description": "Luynois en Action a été alerté par plusieurs riverains de l'Av. H. Rodari qui subissent les mêmes problématiques que le Ch. de la Commanderie. Par ailleurs, des riverains signalent des faits de prostitution à proximité du collège, situation préoccupante qui appelle une réponse renforcée.",
-  "current_situation": "La Mairie a pris note de notre demande pour faire appliquer la limitation de vitesse à 30 km/h, et mettre le virage (côté carrefour A51) en sens unique.\nPar ailleurs, une pétition pour mobiliser les riverains est en cours.\n\nPar ailleurs, des faits de prostitution sont signalés à proximité du collège, une situation préoccupante pour les riverains et les familles qui appelle une réponse renforcée.",
+  "description": "Des riverains de l'avenue Henri Rodari ont alerté le CIQ : ils subissent les mêmes difficultés que ceux du chemin de la Commanderie, avec un trafic de contournement et des vitesses excessives. Des faits de prostitution sont aussi signalés à proximité des établissements scolaires.",
+  "current_situation": "La Mairie a pris note des demandes : faire respecter la limitation à 30 km/h et mettre en sens unique le virage côté carrefour A51. Aucune suite concrète n'est connue à ce jour.\nLa situation de prostitution, préoccupante pour les riverains et les familles, a été évoquée avec l'adjoint de quartier le 22 octobre 2026.",
   "next_steps": [
    {
     "text": "En attente du retour de la Commune suite à nos derniers échanges sur ce sujet",
@@ -670,6 +725,10 @@ window.LS_DOSSIERS = [
    {
     "text": "Demande de passage en sens unique formulée lors de la réunion avec Éric CHEVALIER le 03 Avril 2025",
     "done": true
+   },
+   {
+    "text": "Situation évoquée lors du rendez-vous avec l'adjoint de quartier le 22 octobre 2026",
+    "done": true
    }
   ],
   "decision_history": [],
@@ -679,7 +738,7 @@ window.LS_DOSSIERS = [
   ],
   "followers": 0,
   "created_date": "2026-09-29T14:05:00",
-  "updated_date": "2026-10-19T20:28:00"
+  "updated_date": "2026-12-24T22:00:00"
  },
  {
   "name": "Axe central du village - voirie, trottoirs et lisibilité",
@@ -688,13 +747,26 @@ window.LS_DOSSIERS = [
   "status": "open",
   "score": "B",
   "tendance": "neutral",
-  "start_year": "",
+  "start_year": "2025",
   "description": "L'axe principal traversant le village concentre plusieurs difficultés : voies étroites peu adaptées à un trafic croissant, trottoirs sous-dimensionnés et non conformes aux exigences PMR.",
-  "current_situation": "Ce sujet est insuffisamment traité dans les ateliers de circulation en cours. Il constitue pourtant un enjeu quotidien pour l'ensemble des usagers du village.",
-  "next_steps": [],
+  "current_situation": "Trottoirs étroits, accessibilité insuffisante et trafic croissant compliquent la traversée du village.\nDébut décembre 2026, un panneau annonçant le stationnement payant a été installé sur la place du marché, sans consultation des habitants. Le CIQ s'oppose à cette mesure et demande à être associé aux aménagements.",
+  "next_steps": [
+   {
+    "text": "Obtenir une concertation sur le stationnement au centre du village",
+    "done": false
+   },
+   {
+    "text": "Obtenir un traitement spécifique de l'accessibilité des trottoirs",
+    "done": false
+   }
+  ],
   "actions_done": [
    {
     "text": "Sujet porté lors des ateliers de circulation 2025. La problématique PMR n'a pas encore fait l'objet d'un traitement spécifique.",
+    "done": true
+   },
+   {
+    "text": "Prise de position publique du CIQ sur le stationnement payant en décembre 2026",
     "done": true
    }
   ],
@@ -704,7 +776,13 @@ window.LS_DOSSIERS = [
   ],
   "followers": 1,
   "created_date": "2026-10-01T11:10:00",
-  "updated_date": "2026-10-02T14:00:00"
+  "updated_date": "2026-12-24T22:00:00",
+  "photos": [
+   {
+    "src": "https://lynx.13080.fr/upload/2026/11/30/20261130142925-bf14b932.webp",
+    "alt": "Panneau annonçant le stationnement payant, place du marché"
+   }
+  ]
  },
  {
   "name": "Circulation routière et futur plan",
@@ -715,14 +793,18 @@ window.LS_DOSSIERS = [
   "tendance": "neutral",
   "start_year": "2022",
   "description": "Plusieurs rues de Luynes supportent désormais un trafic nettement plus dense. Vitesses excessives, croisements difficiles, stationnements gênant la visibilité. La pression va s'accentuer avec les nouvelles constructions en cours dans l'enclave entre Luynes et Pont-de-l'Arc, rendant indispensable une réflexion sur les flux de transit en amont du village.",
-  "current_situation": "En 2025 et 2026, plusieurs ateliers ont eu lieu sous l'égide de la Mairie et l'Agence d'Urbanisme du Pays d'Aix (mai, juillet, octobre, décembre). Les mêmes points noirs ressortent systématiquement. Restitution globale prévue fin 2026.",
+  "current_situation": "Les ateliers menés par la Mairie et l'Agence d'Urbanisme du Pays d'Aix (AUPA) se sont achevés le 27 juin 2026. Le CIQ juge l'approche trop limitée, car elle traite peu le trafic de transit. Il s'inquiète aussi du report de circulation lié aux futurs travaux du Pont de l'Arc.\nLa restitution, annoncée pour l'automne 2026, est toujours attendue.",
   "next_steps": [
    {
-    "text": "Participation à la restitution des ateliers de l'AUPA prévue fin 2026",
+    "text": "Obtenir la restitution des ateliers de l'AUPA et y participer",
     "done": false
    }
   ],
   "actions_done": [
+   {
+    "text": "Test de comptage de véhicules mené par des bénévoles le 15 novembre 2024",
+    "done": true
+   },
    {
     "text": "Réunion avec Éric CHEVALIER le 03 Avril 2025 : annonce ne pas vouloir partager le dossier avec LEA, et une réunion publique vers Juin 2025",
     "done": true
@@ -754,6 +836,10 @@ window.LS_DOSSIERS = [
    {
     "text": "Participation à l'atelier de l'AUPA du 27 juin 2026",
     "done": true
+   },
+   {
+    "text": "Publication de la synthèse du CIQ sur les ateliers en juillet 2026",
+    "done": true
    }
   ],
   "decision_history": [],
@@ -762,7 +848,7 @@ window.LS_DOSSIERS = [
   ],
   "followers": 0,
   "created_date": "2026-09-29T14:05:00",
-  "updated_date": "2026-10-01T11:23:00"
+  "updated_date": "2026-12-24T22:00:00"
  },
  {
   "name": "Animation du village",
@@ -773,7 +859,7 @@ window.LS_DOSSIERS = [
   "tendance": "neutral",
   "start_year": "2022",
   "description": "Depuis 2022, les habitants expriment l'envie d'un village plus vivant. Plusieurs animations avaient disparu ou s'essoufflaient.",
-  "current_situation": "La situation reste compliquée avec une inflation d'associations d'animations dans le quartier.",
+  "current_situation": "La vie associative reste active, mais la coordination entre organisateurs peut encore progresser.\nLe Téléthon des 5 et 6 décembre 2026, porté par Luynes en Fêtes avec 18 structures partenaires, a réuni environ 400 personnes et collecté 3 646,50 €, un record à Luynes.",
   "next_steps": [],
   "actions_done": [
    {
@@ -791,6 +877,14 @@ window.LS_DOSSIERS = [
    {
     "text": "Téléthon 2023",
     "done": true
+   },
+   {
+    "text": "Forum des associations organisé par Luynes en Fêtes le 12 septembre 2026",
+    "done": true
+   },
+   {
+    "text": "Téléthon des 5 et 6 décembre 2026",
+    "done": true
    }
   ],
   "decision_history": [],
@@ -799,7 +893,7 @@ window.LS_DOSSIERS = [
   ],
   "followers": 0,
   "created_date": "2026-10-01T11:10:00",
-  "updated_date": "2026-10-01T11:22:00"
+  "updated_date": "2026-12-24T22:00:00"
  },
  {
   "name": "Transports en commun",
@@ -810,10 +904,10 @@ window.LS_DOSSIERS = [
   "tendance": "degrading",
   "start_year": "2021",
   "description": "Bus trop espacés, correspondances difficiles, service irrégulier. Beaucoup dépendent des transports publics pour se rendre à Aix, Marseille ou sur les pôles scolaires.",
-  "current_situation": "Deux réunions avec la Métropole (2021 et 2024). Étude spécifique en octobre 2025. Le niveau de service n'a pas encore évolué.",
+  "current_situation": "En septembre 2026, la ligne 11 a été raccourcie : les arrêts Vidal, Chamson, Roseaux, Mavel et Commanderie ne sont plus desservis. En contrepartie, un bus passe toutes les 33 minutes au lieu de 45. Dans le sondage du CIQ, 50 % des répondants y sont fortement opposés et 40 % y sont favorables.\nL'enquête de 2025, avec plus de 900 réponses, pointait déjà la fréquence, la fiabilité et l'amplitude horaire.",
   "next_steps": [
    {
-    "text": "Nouvel entretien à planifier avec la Métropole",
+    "text": "Poursuivre le dialogue avec la Métropole pour trouver un compromis sur la ligne 11",
     "done": false
    }
   ],
@@ -833,6 +927,14 @@ window.LS_DOSSIERS = [
    {
     "text": "Entretien avec la Métropole le 30 mars 2026",
     "done": true
+   },
+   {
+    "text": "Participation à la réunion du 15 septembre 2026 sur la ligne 11, avec les élus et les habitants",
+    "done": true
+   },
+   {
+    "text": "Sondage sur la ligne 11 du 14 septembre au 1er novembre 2026",
+    "done": true
    }
   ],
   "decision_history": [],
@@ -841,7 +943,7 @@ window.LS_DOSSIERS = [
   ],
   "followers": 0,
   "created_date": "2026-09-29T14:05:00",
-  "updated_date": "2026-10-01T11:21:00"
+  "updated_date": "2026-12-24T22:00:00"
  },
  {
   "name": "Compostage",
@@ -850,10 +952,15 @@ window.LS_DOSSIERS = [
   "status": "open",
   "score": "B",
   "tendance": "neutral",
-  "start_year": "2023",
+  "start_year": "2022",
   "description": "Des habitants demandent depuis plusieurs années une solution pour réduire les déchets organiques, en cohérence avec la loi AGEC de 2020.",
-  "current_situation": "Début septembre 2025 : des bacs collectifs ont été installés à Luynes.\nCette mise en place répond à une attente ancienne et a été bien accueillie.\nÀ voir s'il faut développer davantage le dispositif.",
-  "next_steps": [],
+  "current_situation": "Début septembre 2025, des bacs collectifs ont été installés à Luynes. Cette mise en place répond à une attente ancienne et a été bien accueillie.\nLe dossier reste ouvert, car le dispositif peut encore être amélioré.",
+  "next_steps": [
+   {
+    "text": "Étudier les améliorations possibles du dispositif",
+    "done": false
+   }
+  ],
   "actions_done": [
    {
     "text": "Réunion d'information en Novembre 2022.",
@@ -867,7 +974,7 @@ window.LS_DOSSIERS = [
   ],
   "followers": 0,
   "created_date": "2026-09-29T14:05:00",
-  "updated_date": "2026-10-01T11:21:00"
+  "updated_date": "2026-12-24T22:00:00"
  },
  {
   "name": "Trois Pigeons / Rampelin",
@@ -877,11 +984,15 @@ window.LS_DOSSIERS = [
   "score": "C",
   "tendance": "degrading",
   "start_year": "2024",
-  "description": "Insécurité importante : vitesse excessive, stationnements anarchiques lors des manifestations à l'Arena, difficultés de circulation.",
-  "current_situation": "Courrier au maire le 1er décembre 2025 avec pétition, relancé en janvier 2026. La commune a transféré la demande au Département.",
+  "description": "Insécurité importante : vitesse élevée, traversées dangereuses, arrêts de bus non sécurisés et stationnements anarchiques lors des manifestations à l'Arena.",
+  "current_situation": "En mars 2026, la Ville a répondu que la voie relevait du Département et lui a transmis la demande du CIQ, qui a ensuite saisi le Préfet.\nUne voie verte de 1,3 km est à l'étude entre Luynes et l'échangeur des Trois Pigeons. Elle améliorerait les déplacements à pied et à vélo, mais ne règle pas à elle seule la question de la vitesse.",
   "next_steps": [
    {
-    "text": "En attente d'une réaction des pouvoirs publics",
+    "text": "Obtenir des mesures concrètes de la Ville et du Département pour sécuriser le secteur",
+    "done": false
+   },
+   {
+    "text": "Suivre les suites de la concertation sur la voie verte",
     "done": false
    }
   ],
@@ -895,11 +1006,15 @@ window.LS_DOSSIERS = [
     "done": true
    },
    {
-    "text": "Courrier au Maire envoyé le 1er décembre 2025 sur les problématiques du secteur, avec ouverture d'une pétition en ligne, relancé plusieurs fois en 2026",
+    "text": "Courrier au Maire du 30 novembre 2025 sur les problématiques du secteur, avec ouverture d'une pétition en ligne, relancé plusieurs fois en 2026",
     "done": true
    },
    {
-    "text": "Courrier au Préfet envoyé en septembre 2026",
+    "text": "Courrier au Préfet en 2026",
+    "done": true
+   },
+   {
+    "text": "Visioconférence d'information du 15 avril 2026 et observations du CIQ dans la concertation sur la voie verte",
     "done": true
    }
   ],
@@ -910,7 +1025,7 @@ window.LS_DOSSIERS = [
   ],
   "followers": 0,
   "created_date": "2026-09-29T14:05:00",
-  "updated_date": "2026-10-01T11:21:00"
+  "updated_date": "2026-12-24T22:00:00"
  },
  {
   "name": "Gestion des doléances du quotidien",
@@ -920,15 +1035,11 @@ window.LS_DOSSIERS = [
   "score": "B",
   "tendance": "degrading",
   "start_year": "2024",
-  "description": "Depuis fin 2024, de nombreux habitants utilisent doleus.13080.fr pour signaler des problèmes du quotidien : voirie, propreté, éclairage, sécurité, stationnement.",
-  "current_situation": "Des discussions devaient être établies et maintenues avec le Département Numérique de la Ville d'Aix-en-Provence pour échanger sur leur application \"Je signale\". Toutefois, aucune suite n'est donnée à nos demandes pour les poursuivre.",
+  "description": "De novembre 2024 à mars 2026, le dispositif DOLÉ'US du CIQ a suivi plus de 500 doléances de Luynois : voirie, propreté, éclairage, sécurité, stationnement.",
+  "current_situation": "DOLÉ'US est arrêté. Les habitants sont désormais invités à utiliser « Je signale », le service de la Ville. Le CIQ constate que certaines demandes y sont clôturées sans que le problème soit réglé.\nLes échanges engagés en janvier 2026 avec la Ville sur cette application sont restés sans suite.",
   "next_steps": [
    {
-    "text": "Conception d'une enquête sur l'application \"Je signale\" portée par la Ville",
-    "done": false
-   },
-   {
-    "text": "En attente d'un rendez-vous entre le Département Numérique de la Ville et la Mission Relation Usagers de la Ville",
+    "text": "Mener une enquête sur l'application « Je signale »",
     "done": false
    }
   ],
@@ -942,7 +1053,11 @@ window.LS_DOSSIERS = [
     "done": true
    },
    {
-    "text": "Janvier 2026 : Rencontre avec le chef de département systèmes d'information et innovations numériques : excellente discussion, perspective de collaboration sur ce sujet très encourageantes et à mettre en place",
+    "text": "Rencontre avec le département numérique de la Ville en janvier 2026",
+    "done": true
+   },
+   {
+    "text": "Arrêt de DOLÉ'US annoncé en août 2026, avec renvoi vers « Je signale »",
     "done": true
    }
   ],
@@ -954,7 +1069,7 @@ window.LS_DOSSIERS = [
   ],
   "followers": 0,
   "created_date": "2026-09-29T14:05:00",
-  "updated_date": "2026-10-01T11:21:00"
+  "updated_date": "2026-12-24T22:00:00"
  },
  {
   "name": "Développement des mobilités actives",
@@ -965,8 +1080,17 @@ window.LS_DOSSIERS = [
   "tendance": "degrading",
   "start_year": "2021",
   "description": "LEA souhaite remédier aux discontinuités de pistes cyclables, dans une logique de sécurité, et éviter des ruptures sur le réseau.",
-  "current_situation": "Le sujet dépend du futur plan de circulation et des projets du Département (RD8n, RD7). Les itinéraires restent morcelés. Rien n'a évolué sur le terrain.",
-  "next_steps": [],
+  "current_situation": "Un aménagement cyclable a été réalisé avenue Fortuné Ferrini, mais il s'arrête au pont ferroviaire, sans continuité dans le village.\nVers les Trois Pigeons, une voie verte de 1,3 km a fait l'objet d'une concertation en avril 2026. Vers Gardanne, le projet de la RD7 est à l'arrêt, faute de chargé d'opérations au Département.",
+  "next_steps": [
+   {
+    "text": "Obtenir une continuité cyclable entre le pont ferroviaire et le lycée",
+    "done": false
+   },
+   {
+    "text": "Suivre les projets de voie verte vers les Trois Pigeons et Gardanne",
+    "done": false
+   }
+  ],
   "actions_done": [
    {
     "text": "Fête du Vélo à Luynes (co-organisée avec l'Union Cycliste de Luynes) en 2023",
@@ -979,6 +1103,10 @@ window.LS_DOSSIERS = [
    {
     "text": "Participation aux réunions semestrielles avec le Département",
     "done": true
+   },
+   {
+    "text": "Réunions avec la Direction des Routes du Département les 20 mars et 16 octobre 2026",
+    "done": true
    }
   ],
   "decision_history": [],
@@ -987,7 +1115,7 @@ window.LS_DOSSIERS = [
   ],
   "followers": 0,
   "created_date": "2026-09-29T14:05:00",
-  "updated_date": "2026-10-01T11:21:00"
+  "updated_date": "2026-12-24T22:00:00"
  },
  {
   "name": "Franchissement du pont ferroviaire - Av. Fortuné Ferrini",
@@ -998,14 +1126,14 @@ window.LS_DOSSIERS = [
   "tendance": "neutral",
   "start_year": "2022",
   "description": "Pont ferroviaire avec trottoirs de moins de 40 cm. Passage dangereux pour piétons, enfants, seniors et cyclistes, emprunté quotidiennement.",
-  "current_situation": "La Ville expérimente, à compter du 24 avril et pour une durée de 6 mois, une écluse à feux. Des travaux de réfection de chaussée et d'aménagement d'une piste cyclable sont également en cours sur ce secteur. L'éclairage public de la portion entre le pont ferroviaire et le carrefour du Chemin de la Blaque et de la Rue Robert Malus a également été suspendu.",
+  "current_situation": "L'écluse à feux testée par la Ville depuis le 24 avril 2026 va devenir définitive. Le sondage du CIQ, avec plus de 320 réponses, montre une majorité favorable à la sécurisation des piétons et des cyclistes, mais aussi des inquiétudes sur la circulation et la suite des aménagements.",
   "next_steps": [
    {
-    "text": "Surveiller la situation sur l'éclairage public",
+    "text": "Obtenir les plans de l'aménagement après le pont avant leur validation",
     "done": false
    },
    {
-    "text": "En attente de la fin de l'expérimentation en cours de l'écluse à feux menée par la ville",
+    "text": "Surveiller la situation de l'éclairage public",
     "done": false
    }
   ],
@@ -1027,7 +1155,11 @@ window.LS_DOSSIERS = [
     "done": true
    },
    {
-    "text": "Ouverture d'un sondage pour recueillir les recours sur l'expérimentation d'une écluse à feux par la Ville",
+    "text": "Sondage du 24 mai au 9 novembre 2026 pour recueillir les retours sur l'expérimentation de l'écluse à feux",
+    "done": true
+   },
+   {
+    "text": "Courriers au Maire en janvier 2026 sur le passage sous le pont et sur l'éclairage public",
     "done": true
    }
   ],
@@ -1038,32 +1170,7 @@ window.LS_DOSSIERS = [
   ],
   "followers": 0,
   "created_date": "2026-09-29T14:05:00",
-  "updated_date": "2026-10-01T11:21:00"
- },
- {
-  "name": "Axe central du village : voirie, trottoirs et lisibilité",
-  "slug": "axe-central-du-village-voirie-trottoirs-et-lisibilite",
-  "theme": "Circulation & déplacements",
-  "status": "open",
-  "score": "B",
-  "tendance": "neutral",
-  "start_year": "2026",
-  "description": "L'axe principal traversant le village concentre plusieurs difficultés : voies étroites peu adaptées à un trafic croissant, trottoirs sous-dimensionnés et non conformes aux exigences PMR.",
-  "current_situation": "Ce sujet est insuffisamment traité dans les ateliers de circulation en cours. Il constitue pourtant un enjeu quotidien pour l'ensemble des usagers du village.",
-  "next_steps": [],
-  "actions_done": [
-   {
-    "text": "Sujet porté lors des ateliers de circulation 2025",
-    "done": true
-   }
-  ],
-  "decision_history": [],
-  "intervenants": [
-   "Mairie d'Aix-en-Provence"
-  ],
-  "followers": 0,
-  "created_date": "2026-09-29T14:05:00",
-  "updated_date": "2026-10-01T11:21:00"
+  "updated_date": "2026-12-24T22:00:00"
  },
  {
   "name": "Valorisation et piétonnisation des bords de la Luynes",
@@ -1073,12 +1180,25 @@ window.LS_DOSSIERS = [
   "score": "B",
   "tendance": "neutral",
   "start_year": "2025",
-  "description": "La rivière Luynes constitue un atout naturel et paysager majeur pour la commune. Des habitants expriment l'envie de pouvoir se promener le long de son cours dans de bonnes conditions : accès sécurisé, cheminement piéton aménagé, mise en valeur du cadre naturel.",
-  "current_situation": "Les parcours piétons existants sont fragmentés et incomplets. Aucun projet d'ensemble n'a été présenté publiquement. Il n'est pas établi que la municipalité envisage actuellement un aménagement de cet axe.",
-  "next_steps": [],
+  "description": "La rivière Luynes constitue un atout naturel et paysager majeur pour le quartier. Des habitants expriment l'envie de pouvoir se promener le long de son cours dans de bonnes conditions : accès sécurisé, cheminement piéton aménagé, mise en valeur du cadre naturel.",
+  "current_situation": "Les cheminements existants restent fragmentés et incomplets. Lors des ateliers de l'AUPA, un franchissement piéton de la Luynes et un réaménagement de ses abords ont été évoqués pour le futur plan d'urbanisme, sans calendrier ni financement.",
+  "next_steps": [
+   {
+    "text": "Suivre l'inscription de ces propositions dans le futur plan d'urbanisme",
+    "done": false
+   }
+  ],
   "actions_done": [
    {
     "text": "Sortie d'un quizz \"Connaissez-vous notre rivière, La Luynes ?\"",
+    "done": true
+   },
+   {
+    "text": "Publication d'un article de découverte de la rivière en avril 2026",
+    "done": true
+   },
+   {
+    "text": "Participation à la Fête de la nature à Meyreuil le 20 juin 2026",
     "done": true
    }
   ],
@@ -1088,7 +1208,7 @@ window.LS_DOSSIERS = [
   ],
   "followers": 0,
   "created_date": "2026-09-29T14:05:00",
-  "updated_date": "2026-10-01T11:21:00"
+  "updated_date": "2026-12-24T22:00:00"
  },
  {
   "name": "Hameau de Turin",
@@ -1098,8 +1218,8 @@ window.LS_DOSSIERS = [
   "score": "C",
   "tendance": "degrading",
   "start_year": "2021",
-  "description": "Voie étroite, mal entretenue, générant un risque réel. Difficultés de croisement, bordures abîmées, absence d'intervention claire.",
-  "current_situation": "La mairie refuse implicitement de reprendre la gestion de cette voie. Aucun engagement concret communiqué, aucune amélioration réalisée.",
+  "description": "Le hameau est traversé par la route de Gardanne et situé hors agglomération, ce qui limite les aménagements de sécurité. Voie étroite, croisements difficiles, bordures abîmées et manque d'entretien exposent les habitants à un risque réel.",
+  "current_situation": "Le CIQ constate un manque d'entretien et des dépôts sauvages répétés autour du point de collecte. Le Département écarte une limitation à 50 km/h hors agglomération, et le projet cyclable vers Gardanne est à l'arrêt.\nAucun engagement de la Mairie pour réintégrer cette voie en agglomération n'est connu.",
   "next_steps": [
    {
     "text": "Établir et maintenir une mobilisation sous réserve de la participation des riverains",
@@ -1110,6 +1230,10 @@ window.LS_DOSSIERS = [
    {
     "text": "Dialogue avec les riverains entre 2021 et 2022",
     "done": true
+   },
+   {
+    "text": "Alerte publique sur l'état du hameau en octobre 2026",
+    "done": true
    }
   ],
   "decision_history": [],
@@ -1119,7 +1243,7 @@ window.LS_DOSSIERS = [
   ],
   "followers": 0,
   "created_date": "2026-09-29T14:05:00",
-  "updated_date": "2026-10-01T11:21:00"
+  "updated_date": "2026-12-24T22:00:00"
  },
  {
   "name": "Nuisances autour de l'Arena",
@@ -1130,10 +1254,10 @@ window.LS_DOSSIERS = [
   "tendance": "encouraging",
   "start_year": "2025",
   "description": "Les soirs de spectacles, des riverains signalent des difficultés liées au stationnement, au bruit et à l'accès à leur domicile.",
-  "current_situation": "Un dialogue a été engagé avec la mairie et EDEIS depuis fin 2025. Une première rencontre a eu lieu en décembre 2025, et des réunions sont prévues en 2026 pour avancer vers des solutions concrètes visant à atténuer les nuisances.",
+  "current_situation": "Le dialogue avec l'exploitant de l'Arena est régulier depuis décembre 2025. Une liste d'information par e-mail a été lancée pour les riverains adhérents. Le stationnement, les accès et le bruit restent des difficultés.\nL'éclairage de la rue Claude Nicolas Ledoux, de nouveau en panne en octobre 2026, a fait l'objet d'une intervention après un courrier au Maire.",
   "next_steps": [
    {
-    "text": "Nouveaux entretiens de suivi avec l'Arena à planifier prochainement",
+    "text": "Poursuivre le suivi régulier avec l'exploitant de l'Arena",
     "done": false
    }
   ],
@@ -1151,7 +1275,15 @@ window.LS_DOSSIERS = [
     "done": true
    },
    {
-    "text": "Organisation d'une réunion de cohabitation avec les riverains en septembre 2026",
+    "text": "Réunion du 18 septembre 2026 sur la cohabitation entre riverains, stade et Arena",
+    "done": true
+   },
+   {
+    "text": "Deuxième rendez-vous avec l'exploitant le 19 mars 2026",
+    "done": true
+   },
+   {
+    "text": "Courrier au Maire sur l'éclairage public aux abords de l'Arena en octobre 2026",
     "done": true
    }
   ],
@@ -1163,7 +1295,13 @@ window.LS_DOSSIERS = [
   ],
   "followers": 0,
   "created_date": "2026-09-29T14:05:00",
-  "updated_date": "2026-10-01T11:21:00"
+  "updated_date": "2026-12-24T22:00:00",
+  "photos": [
+   {
+    "src": "https://lynx.13080.fr/upload/2026/09/18/20260918230310-0e7aead2.webp",
+    "alt": "Réunion du 18 septembre 2026 avec les riverains"
+   }
+  ]
  },
  {
   "name": "Chemin de la Commanderie Saint Jean de Malte",
@@ -1174,20 +1312,32 @@ window.LS_DOSSIERS = [
   "tendance": "degrading",
   "start_year": "2022",
   "description": "Trafic devenu dense sur une voie très étroite, bordée de murs et d'un fossé dont certaines bordures sont fragilisées. Absence de trottoirs et de cheminement sécurisé pour piétons et vélos. Le chemin est utilisé comme itinéraire de contournement de la RD7, générant des croisements dangereux. La limitation à 30 km/h est peu respectée.",
-  "current_situation": "La mairie indique le 3 avril 2025 avoir pris note des demandes et confirme la limitation à 30 km/h sur l'ensemble du chemin. Malgré les échanges depuis 2023, aucun retour concret n'a été apporté et plusieurs panneaux manquants ne sont toujours pas installés.\nLe sujet est abordé au cours des ateliers de l'AUPA : en attente de la prise en compte de la problématique dans le futur plan de circulation.",
+  "current_situation": "Environ 2 000 véhicules par jour empruntent ce chemin. La signalisation est incohérente : sur certaines portions, la vitesse est limitée à 30 km/h dans un sens et à 50 km/h dans l'autre. Le CIQ a de nouveau écrit au Maire en janvier 2026.\nDeux nids-de-poule signalés dès février 2026 n'étaient toujours pas réparés en octobre. Le CIQ attend la prise en compte du chemin dans le futur plan de circulation.",
   "next_steps": [
    {
-    "text": "En attente de l'intégration des problématiques dans le futur plan de circulation de Luynes",
+    "text": "Obtenir une limitation à 30 km/h cohérente et respectée sur tout le chemin",
+    "done": false
+   },
+   {
+    "text": "Obtenir la prise en compte du chemin dans le futur plan de circulation de Luynes",
     "done": false
    }
   ],
   "actions_done": [
    {
-    "text": "Sondage sur une expérimentation de fermeture temporaire ouvert depuis début 2024",
+    "text": "Réunion avec les riverains en mai 2023",
+    "done": true
+   },
+   {
+    "text": "Sondage sur une expérimentation de fermeture temporaire, ouvert en avril 2024",
     "done": true
    },
    {
     "text": "Réunion spéciale d'information en Mai 2024",
+    "done": true
+   },
+   {
+    "text": "Courrier au Maire du 11 octobre 2024 pour demander une limitation à 30 km/h",
     "done": true
    },
    {
@@ -1201,6 +1351,10 @@ window.LS_DOSSIERS = [
    {
     "text": "Sujet relancé par une habitante au conseil de quartier en Décembre 2025",
     "done": true
+   },
+   {
+    "text": "Nouveau courrier au Maire le 13 janvier 2026",
+    "done": true
    }
   ],
   "decision_history": [],
@@ -1209,7 +1363,7 @@ window.LS_DOSSIERS = [
   ],
   "followers": 0,
   "created_date": "2026-09-29T14:05:00",
-  "updated_date": "2026-10-01T11:21:00"
+  "updated_date": "2026-12-24T22:00:00"
  },
  {
   "name": "Espace Ughetti - Parc Jacques Koren Melkonian",
@@ -1220,7 +1374,7 @@ window.LS_DOSSIERS = [
   "tendance": "neutral",
   "start_year": "2022",
   "description": "L'Espace Ughetti est l'un des principaux lieux de loisirs de Luynes. Les habitants signalaient le besoin d'un rafraîchissement et d'une meilleure sécurisation.",
-  "current_situation": "Présentation du projet le 28 mars 2025. Travaux lancés en avril 2025. Nouveau parc inauguré en janvier 2026.",
+  "current_situation": "Le parc a été rénové : aires de jeux pour les 3-12 ans, espace de street workout et mini-forêts urbaines. Il porte le nom de Jacques Koren Melkonian depuis décembre 2025.\nLa rénovation étant achevée, ce dossier est clos. L'entretien du site, qui pose aujourd'hui problème, est suivi dans le dossier « Propreté et entretien du village ».",
   "next_steps": [],
   "actions_done": [
    {
@@ -1228,11 +1382,11 @@ window.LS_DOSSIERS = [
     "done": true
    },
    {
-    "text": "Participation à la réunion publique en Mars 2025",
+    "text": "Participation à la présentation publique du projet le 20 mars 2025",
     "done": true
    },
    {
-    "text": "Livraison du chantier qui devait avoir lieu en Décembre 2025",
+    "text": "Livraison du nouveau parc début 2026",
     "done": true
    }
   ],
@@ -1242,7 +1396,7 @@ window.LS_DOSSIERS = [
   ],
   "followers": 0,
   "created_date": "2026-09-29T14:05:00",
-  "updated_date": "2026-10-01T11:21:00"
+  "updated_date": "2026-12-24T22:00:00"
  },
  {
   "name": "Plan des déplacements des scolaires",
@@ -1253,10 +1407,10 @@ window.LS_DOSSIERS = [
   "tendance": "degrading",
   "start_year": "2022",
   "description": "Trajets compliqués autour des écoles : passages étroits, flux mal coordonnés, stationnements bouchant la visibilité aux abords immédiats des établissements scolaires.",
-  "current_situation": "Après une visite de quartier fin 2022, aucune suite opérationnelle n'a été donnée. En 2025, LEA a relancé le sujet à plusieurs reprises. Aucune avancée concrète.",
+  "current_situation": "Aucun plan de déplacements scolaires n'a été adopté, malgré la visite de terrain de 2022 et les relances de 2025 et 2026. Le CIQ demande de reprendre ce travail pour tous les établissements du secteur.",
   "next_steps": [
    {
-    "text": "Nouvel entretien (avec suites) avec le Policier Municipal en charge de la sécurité routière et prévention scolaire, avec qui nous avions travaillé fin 2022",
+    "text": "Reprendre et conclure le travail engagé en 2022 avec la Police Municipale",
     "done": false
    }
   ],
@@ -1276,6 +1430,10 @@ window.LS_DOSSIERS = [
    {
     "text": "Sujet relancé en réunion publique le 27 Mai 2025",
     "done": true
+   },
+   {
+    "text": "Sujet abordé au conseil de quartier du 5 novembre 2026",
+    "done": true
    }
   ],
   "decision_history": [],
@@ -1284,7 +1442,7 @@ window.LS_DOSSIERS = [
   ],
   "followers": 0,
   "created_date": "2026-09-29T14:05:00",
-  "updated_date": "2026-10-01T11:21:00"
+  "updated_date": "2026-12-24T22:00:00"
  },
  {
   "name": "Accessibilité des installations sportives",
@@ -1295,16 +1453,26 @@ window.LS_DOSSIERS = [
   "tendance": "degrading",
   "start_year": "2023",
   "description": "Plusieurs habitants s'interrogent sur l'accès réel au complexe sportif Laurent-Ruzzettu. Une brochure indique un accès libre, mais la réalité ne semble pas correspondre.",
-  "current_situation": "Aucune réponse concrète apportée par la mairie.",
-  "next_steps": [],
-  "actions_done": [],
+  "current_situation": "La question de l'accès libre au complexe reste sans réponse concrète de la Mairie.",
+  "next_steps": [
+   {
+    "text": "Obtenir de la Mairie une réponse claire sur les conditions d'accès",
+    "done": false
+   }
+  ],
+  "actions_done": [
+   {
+    "text": "Réunion du 18 septembre 2026 avec les riverains et le club Luynes Sports",
+    "done": true
+   }
+  ],
   "decision_history": [],
   "intervenants": [
    "Mairie d'Aix-en-Provence"
   ],
   "followers": 0,
   "created_date": "2026-09-29T14:05:00",
-  "updated_date": "2026-10-01T11:21:00"
+  "updated_date": "2026-12-24T22:00:00"
  },
  {
   "name": "Service postal",
@@ -1314,8 +1482,8 @@ window.LS_DOSSIERS = [
   "score": "B",
   "tendance": "neutral",
   "start_year": "2024",
-  "description": "Retards importants dans la distribution depuis 2024. La fermeture du bureau de poste a aggravé la situation, remplacé par une LPAC jugée insuffisante.",
-  "current_situation": "LEA mène des tests sur les délais d'acheminement. Les habitants font parfois état de retards persistants.",
+  "description": "Le bureau de poste de Luynes a fermé définitivement en 2024. Une agence postale communale fonctionne depuis septembre 2024 en Mairie annexe. Depuis 2024, les habitants signalent aussi des retards importants dans la distribution du courrier.",
+  "current_situation": "Le point relais ouvert chez un commerçant a cessé en décembre 2024. La Poste annonçait un retour à la normale fin janvier 2025, mais de nouveaux retards ont été signalés en juin 2025. Le CIQ continue ses courriers tests.",
   "next_steps": [
    {
     "text": "Surveiller périodiquement le délai d'acheminement moyen des courriers",
@@ -1342,6 +1510,10 @@ window.LS_DOSSIERS = [
    {
     "text": "Plusieurs courriers de test envoyés en 2025 et 2026",
     "done": true
+   },
+   {
+    "text": "Rencontre avec la direction du centre de tri des Milles le 24 février 2025",
+    "done": true
    }
   ],
   "decision_history": [],
@@ -1351,7 +1523,7 @@ window.LS_DOSSIERS = [
   ],
   "followers": 0,
   "created_date": "2026-09-29T14:05:00",
-  "updated_date": "2026-10-01T11:21:00"
+  "updated_date": "2026-12-24T22:00:00"
  },
  {
   "name": "Développement durable",
@@ -1362,7 +1534,7 @@ window.LS_DOSSIERS = [
   "tendance": "neutral",
   "start_year": "2022",
   "description": "Luynes dispose d'atouts naturels précieux mais plusieurs zones restent fragiles. Dépôts sauvages, mégots en quantité, besoin de mieux protéger le cours d'eau.",
-  "current_situation": "Les échanges se poursuivent et plusieurs initiatives locales prennent forme. Certaines actions de sensibilisation fonctionnent bien, mais sont à perfectionnre.",
+  "current_situation": "Les actions de sensibilisation se poursuivent avec le lycée Georges Duby et les associations. En mars 2026, plus de 600 élèves ont ramassé au moins 140 kg de déchets et plus de 4 300 mégots.",
   "next_steps": [
    {
     "text": "Demander un entretien avec la direction développement durable de la Ville",
@@ -1393,6 +1565,14 @@ window.LS_DOSSIERS = [
    {
     "text": "Opération « Les mégots tu chasseras, la Luynes te remerciera » tous les samedis de Mars 2025",
     "done": true
+   },
+   {
+    "text": "Opération « Nettoyons le Sud » du 26 avril 2025 : une centaine de kilos de déchets ramassés",
+    "done": true
+   },
+   {
+    "text": "Participation à la Journée Zéro Déchet du lycée Georges Duby le 26 mars 2026",
+    "done": true
    }
   ],
   "decision_history": [],
@@ -1404,7 +1584,7 @@ window.LS_DOSSIERS = [
   ],
   "followers": 0,
   "created_date": "2026-09-29T14:05:00",
-  "updated_date": "2026-10-01T11:21:00"
+  "updated_date": "2026-12-24T22:00:00"
  },
  {
   "name": "Sécurité du village",
@@ -1415,11 +1595,28 @@ window.LS_DOSSIERS = [
   "tendance": "degrading",
   "start_year": "2021",
   "description": "Demande de présence policière renforcée, caméras dans les zones sensibles, développement du dispositif de participation citoyenne.",
-  "current_situation": "Depuis janvier 2024, LEA n'est plus invitée au GPO. Les demandes ne peuvent plus être remontées efficacement. Aucune avancée notable. Ce sentiment d'un village traité différemment des autres communes de la Métropole revient régulièrement dans les retours des habitants.",
-  "next_steps": [],
+  "current_situation": "En conseil de quartier, la Ville a présenté un bilan globalement rassurant : présence policière stable et moins de signalements de tapage. Sur le terrain, le CIQ relève une agression au couteau, des regroupements et des traces de consommation de protoxyde d'azote.\nDepuis janvier 2024, le CIQ n'est plus invité au groupe de partenariat opérationnel (GPO) avec la police. Il demande une vraie stratégie de prévention.",
+  "next_steps": [
+   {
+    "text": "Obtenir une stratégie de prévention visible à Luynes",
+    "done": false
+   },
+   {
+    "text": "Suivre la mise en sécurité de l'ancienne ferme de la route de Marseille",
+    "done": false
+   }
+  ],
   "actions_done": [
    {
     "text": "Sondage sur la participation citoyenne en 2024.",
+    "done": true
+   },
+   {
+    "text": "Sujets de sécurité évoqués avec l'adjoint de quartier le 22 octobre 2026",
+    "done": true
+   },
+   {
+    "text": "Alerte sur l'ancienne ferme en octobre 2026, suivie d'un arrêté de mise en sécurité le 12 novembre 2026",
     "done": true
    }
   ],
@@ -1430,7 +1627,17 @@ window.LS_DOSSIERS = [
   ],
   "followers": 0,
   "created_date": "2026-09-29T14:05:00",
-  "updated_date": "2026-10-01T11:21:00"
+  "updated_date": "2026-12-24T22:00:00",
+  "photos": [
+   {
+    "src": "https://lynx.13080.fr/upload/2026/12/19/20261219153727-c06e0f9f.webp",
+    "alt": "Bonbonnes de protoxyde d'azote abandonnées place du marché, décembre 2026"
+   },
+   {
+    "src": "https://lynx.13080.fr/upload/2026/12/13/20261213195605-2c1e5ef1.webp",
+    "alt": "Ancienne ferme de la route de Marseille en cours de mise en sécurité, décembre 2026"
+   }
+  ]
  },
  {
   "name": "Halte ferroviaire de proximité",
@@ -1440,21 +1647,21 @@ window.LS_DOSSIERS = [
   "score": "C",
   "tendance": "degrading",
   "start_year": "2023",
-  "description": "72 trains traversent Luynes chaque jour sans s'y arrêter, alors qu'ils relient directement Aix-centre et Marseille.",
-  "current_situation": "LEA rencontre depuis plusieurs mois les différents acteurs (élus, État, SNCF, Région, Métropole). La commune n'a pas désigné de pilote interne. Signaux de relance en septembre 2025.",
+  "description": "Plus de 70 trains traversent Luynes chaque jour sans s'y arrêter, alors qu'ils relient directement Aix-centre et Marseille.",
+  "current_situation": "Le CIQ défend une halte simple : un quai, pour moins d'un million d'euros selon son estimation. Fin juin 2026, il a écrit aux décideurs concernés. La Ville se dit favorable sur le principe, mais aucune étude n'est lancée à ce jour.",
   "next_steps": [
    {
-    "text": "Rendez-vous sur site avec le Sous-Préfet d'Aix-en-Provence, en présence du Député de notre circonscription",
+    "text": "Obtenir une réunion avec les collectivités compétentes",
     "done": false
    },
    {
-    "text": "Amorçage du dossier par les collectivités compétentes",
+    "text": "Obtenir le lancement d'une étude",
     "done": false
    }
   ],
   "actions_done": [
    {
-    "text": "Sondage de la population ouvert depuis Juin 2023, atteignant 75% de réponses favorables",
+    "text": "Sondage de la population ouvert depuis juin 2023 : près des trois quarts des réponses sont favorables",
     "done": true
    },
    {
@@ -1470,7 +1677,11 @@ window.LS_DOSSIERS = [
     "done": true
    },
    {
-    "text": "On apprend début Octobre que le sujet semble relancé par la Ville",
+    "text": "Octobre 2025 : le sujet semble relancé par la Ville",
+    "done": true
+   },
+   {
+    "text": "Courriers aux décideurs concernés le 29 juin 2026",
     "done": true
    }
   ],
@@ -1483,7 +1694,7 @@ window.LS_DOSSIERS = [
   ],
   "followers": 0,
   "created_date": "2026-09-29T14:05:00",
-  "updated_date": "2026-10-01T11:21:00"
+  "updated_date": "2026-12-24T22:00:00"
  }
 ];
 </script>
@@ -1709,6 +1920,11 @@ window.LS_DOSSIERS = [
     if (d.intervenants && d.intervenants.length) secs.push(sec("Intervenants impliqués", '<div class="ls-chips">' +
       d.intervenants.map(function (i) { return '<span class="ls-chip">' + esc(i) + '</span>'; }).join("") + '</div>'));
 
+    if (d.photos && d.photos.length) secs.push(sec("Photos", '<div class="ls-photos">' +
+      d.photos.map(function (p) {
+        return '<figure><a href="' + esc(p.src) + '" target="_blank" rel="noopener"><img src="' + esc(p.src) + '" alt="' + esc(p.alt) + '" loading="lazy" decoding="async"></a><figcaption>' + esc(p.alt) + '</figcaption></figure>';
+      }).join("") + '</div>'));
+
     app.innerHTML =
       '<a class="ls-back" href="#/">← Tous les dossiers</a>' +
       '<article class="ls-card ls-detail">' +
@@ -1759,6 +1975,8 @@ window.LS_DOSSIERS = [
     if (m) {
       if (wasList) lastListScroll = window.scrollY;
       var slug = decodeURIComponent(m[1]);
+      // Fiche en double fusionnée le 24/12/2026 : l'ancien lien mène à la fiche conservée.
+      if (slug === "axe-central-du-village-voirie-trottoirs-et-lisibilite") slug = "axe-central-du-village---voirie-trottoirs-et-lisibilite";
       var d = DOSSIERS.filter(function (x) { return x.slug === slug; })[0];
       if (!d) {
         document.title = "Dossier introuvable | " + SITE_TITLE;
