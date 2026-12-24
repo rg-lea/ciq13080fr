@@ -1719,8 +1719,7 @@ window.LS_DOSSIERS = [
   var LIST_TITLE = "Luynes'Score - CIQ Luynes en action | ciq.13080.fr";
   var LIB = {
     xlsx: "score-lib/exceljs.min.js",
-    jspdf: "score-lib/jspdf.umd.min.js",
-    h2c: "score-lib/html2canvas-pro.min.js"
+    jspdf: "score-lib/jspdf.umd.min.js"
   };
 
   /* ---------- Libellés et couleurs ---------- */
@@ -2121,7 +2120,7 @@ window.LS_DOSSIERS = [
   var PAGE_W = 794, PAGE_H = 1123, PAD_X = 60, PAD_TOP = 52, FOOT_H = 70;
   var NAVY = "#242E63", GOLD = "#FFC500", GOLD_DARK = "#AD8901", MUTED = "#6B7090", LINE = "#DCDEE7";
   var PDF_CSS =
-    '.pdf-page{width:794px;height:1123px;background:#fff;position:relative;overflow:hidden;font-family:Outfit,sans-serif;color:' + NAVY + ';box-sizing:border-box;}' +
+    '.pdf-page{width:794px;height:1123px;background:#fff;position:relative;overflow:hidden;font-family:OutfitPDF,Outfit,sans-serif;font-kerning:none;font-variant-ligatures:none;color:' + NAVY + ';box-sizing:border-box;}' +
     '.pdf-page *{box-sizing:border-box;}' +
     '.pdf-content{position:absolute;left:' + PAD_X + 'px;right:' + PAD_X + 'px;top:' + PAD_TOP + 'px;bottom:' + FOOT_H + 'px;overflow:hidden;}' +
     '.pdf-foot{position:absolute;left:' + PAD_X + 'px;right:' + PAD_X + 'px;bottom:26px;display:grid;grid-template-columns:1fr 2fr 1fr;align-items:end;font-size:11.5px;color:' + MUTED + ';border-top:1px solid ' + LINE + ';padding-top:10px;}' +
@@ -2258,11 +2257,106 @@ window.LS_DOSSIERS = [
     function stat(n, l, c) { return '<div class="pdf-cover__stat"><div class="pdf-cover__num" style="color:' + c + '">' + n + '</div><div class="pdf-cover__lbl">' + l + '</div></div>'; }
   }
 
+  // Polices embarquées dans le PDF, et utilisées aussi pour la mise en page : les largeurs sont identiques.
+  var PDF_W = [400, 500, 600, 700, 800], PDF_FONTS = null;
   function fontsReady() {
-    if (!document.fonts || !document.fonts.load) return Promise.resolve();
-    return Promise.all(["400 12px Outfit", "500 12px Outfit", "600 12px Outfit", "700 12px Outfit"].map(function (f) {
-      return document.fonts.load(f).catch(function () {});
-    })).then(function () { return document.fonts.ready; });
+    if (!PDF_FONTS) {
+      PDF_FONTS = Promise.all(PDF_W.map(function (w) {
+        return fetch("score-lib/polices/outfit-" + w + ".ttf").then(function (r) {
+          if (!r.ok) throw new Error("police " + w);
+          return r.arrayBuffer();
+        }).then(function (buf) {
+          return new FontFace("OutfitPDF", buf.slice(0), { weight: String(w) }).load().then(function (f) {
+            document.fonts.add(f);
+            var u = new Uint8Array(buf), bin = "";
+            for (var i = 0; i < u.length; i += 8192) bin += String.fromCharCode.apply(null, u.subarray(i, i + 8192));
+            return { w: w, data: btoa(bin) };
+          });
+        });
+      }));
+      PDF_FONTS.catch(function () { PDF_FONTS = null; });
+    }
+    return PDF_FONTS;
+  }
+
+  /* Dessine une page mise en forme en HTML avec du vrai texte et des tracés (pas de capture d'écran). */
+  var K = 0.75; // 1 px = 0,75 pt
+  function rgb(c) {
+    var m = String(c).match(/[\d.]+/g);
+    return !m || m.length < 3 || (m.length > 3 && +m[3] === 0) ? null : [+m[0], +m[1], +m[2]];
+  }
+  function drawPage(pdf, page) {
+    var o = page.getBoundingClientRect();
+    function X(v) { return (v - o.left) * K; }
+    function Y(v) { return (v - o.top) * K; }
+    function fill(c) { pdf.setFillColor(c[0], c[1], c[2]); }
+    function stroke(c, w) { pdf.setDrawColor(c[0], c[1], c[2]); pdf.setLineWidth(w); }
+    function box(x, y, w, h, rad, st) {
+      rad = Math.max(0, Math.min(rad, w / 2, h / 2));
+      if (rad) pdf.roundedRect(x, y, w, h, rad, rad, st); else pdf.rect(x, y, w, h, st);
+    }
+    function clipped(x, y, w, h, rad, fn) {
+      pdf.saveGraphicsState();
+      box(x, y, w, h, rad, null); pdf.clip(); pdf.discardPath();
+      fn();
+      pdf.restoreGraphicsState();
+    }
+    function drawBox(n) {
+      var cs = getComputedStyle(n), q = n.getBoundingClientRect();
+      if (!q.width || !q.height) return;
+      var x = X(q.left), y = Y(q.top), w = q.width * K, h = q.height * K, rad = (parseFloat(cs.borderTopLeftRadius) || 0) * K;
+      if (n.tagName === "IMG") {
+        var c = document.createElement("canvas");
+        c.width = n.naturalWidth; c.height = n.naturalHeight;
+        c.getContext("2d").drawImage(n, 0, 0);
+        clipped(x, y, w, h, rad, function () { pdf.addImage(c.toDataURL("image/jpeg", 0.9), "JPEG", x, y, w, h); });
+        return;
+      }
+      var bt = parseFloat(cs.borderTopWidth) * K, bb = parseFloat(cs.borderBottomWidth) * K, bl = parseFloat(cs.borderLeftWidth) * K;
+      var bg = rgb(cs.backgroundColor);
+      if (bt && bb && bl) { // cadre complet, avec un filet du haut éventuellement plus épais
+        fill(rgb(cs.borderBottomColor)); box(x, y, w, h, rad, "F");
+        clipped(x, y, w, bt, 0, function () { fill(rgb(cs.borderTopColor)); box(x, y, w, h, rad, "F"); });
+        fill(bg || [255, 255, 255]); box(x + bl, y + bt, w - 2 * bl, h - bt - bb, rad - bl, "F");
+        return;
+      }
+      if (bg && n !== page) { fill(bg); box(x, y, w, h, rad, "F"); }
+      if (bt) { fill(rgb(cs.borderTopColor)); pdf.rect(x, y, w, bt, "F"); }
+      if (bb) { fill(rgb(cs.borderBottomColor)); pdf.rect(x, y + h - bb, w, bb, "F"); }
+    }
+    function drawText(t) {
+      if (!t.data.trim()) return;
+      var cs = getComputedStyle(t.parentElement), fs = parseFloat(cs.fontSize), col = rgb(cs.color);
+      var w = PDF_W.reduce(function (a, b) { return Math.abs(b - cs.fontWeight) < Math.abs(a - cs.fontWeight) ? b : a; });
+      var rg = document.createRange(), lines = [], cur = null;
+      for (var i = 0; i < t.length; i++) {
+        rg.setStart(t, i); rg.setEnd(t, i + 1);
+        var q = rg.getClientRects()[0];
+        if (!q || !q.width) continue;
+        if (!cur || Math.abs(q.top - cur.top) > 2) { cur = { top: q.top, left: q.left, right: q.right, s: "" }; lines.push(cur); }
+        cur.s += t.data.charAt(i); cur.right = q.right;
+      }
+      lines.forEach(function (l) {
+        var x = X(l.left), base = Y(l.top) + fs * K, u = fs * K, s = l.s.trim();
+        if (s === "✓") { // absents de la police : tracés
+          stroke(col, u * 0.13); pdf.setLineCap("round"); pdf.setLineJoin("round");
+          pdf.lines([[u * 0.22, u * 0.22], [u * 0.42, -u * 0.5]], x + u * 0.08, base - u * 0.27, [1, 1], "S");
+          return;
+        }
+        if (s === "○") { stroke(col, u * 0.08); pdf.circle(x + u * 0.36, base - u * 0.34, u * 0.26, "S"); return; }
+        s = l.s.replace(/[\s\u00a0\u202f\u2009]/g, " ").replace(/ +$/, "");
+        if (cs.textTransform === "uppercase") s = s.toUpperCase();
+        pdf.setFont("Outfit" + w, "normal"); pdf.setFontSize(u); pdf.setTextColor(col[0], col[1], col[2]);
+        pdf.text(s, x, base, { baseline: "alphabetic", charSpace: (parseFloat(cs.letterSpacing) || 0) * K });
+        if (cs.textDecorationLine.indexOf("line-through") > -1) { stroke(col, u * 0.06); pdf.line(x, base - u * 0.25, X(l.right), base - u * 0.25); }
+      });
+    }
+    (function walk(n) {
+      if (n.nodeType === 3) return drawText(n);
+      if (n.nodeType !== 1) return;
+      drawBox(n);
+      for (var c = n.firstChild; c; c = c.nextSibling) walk(c);
+    })(page);
   }
 
   var PDF_IMG = {};
@@ -2291,23 +2385,24 @@ window.LS_DOSSIERS = [
     stage.innerHTML = "<style>" + PDF_CSS + "</style>";
     document.body.appendChild(stage);
 
-    Promise.all([loadScript(LIB.jspdf), loadScript(LIB.h2c), fontsReady(), photosReady(list)]).then(function () {
+    Promise.all([fontsReady(), loadScript(LIB.jspdf), photosReady(list)]).then(function (ready) {
       var now = new Date();
       var pages = [];
       if (list.length > 1) pages.push(layoutCover(stage, list, now));
       list.forEach(function (d) { pages = pages.concat(layoutDossier(stage, d)); });
       pages.forEach(function (p, i) { p.querySelector(".pdf-num").textContent = "Page " + (i + 1) + " sur " + pages.length; });
 
-      var pdf = new window.jspdf.jsPDF({ orientation: "portrait", unit: "mm", format: "a4", compress: true });
-      var chain = Promise.resolve();
-      pages.forEach(function (p, i) {
-        chain = chain.then(function () {
-          btn.innerHTML = ICON_DL + "Page " + (i + 1) + " / " + pages.length;
-          return window.html2canvas(p, { scale: 2, backgroundColor: "#ffffff", width: PAGE_W, height: PAGE_H, windowWidth: PAGE_W, logging: false, useCORS: true });
-        }).then(function (canvas) {
+      var pdf = new window.jspdf.jsPDF({ orientation: "portrait", unit: "pt", format: "a4", compress: true });
+      ready[0].forEach(function (f) {
+        pdf.addFileToVFS("outfit-" + f.w + ".ttf", f.data);
+        pdf.addFont("outfit-" + f.w + ".ttf", "Outfit" + f.w, "normal");
+      });
+      pdf.setLanguage("fr");
+      // Les images insérées dans la mise en page doivent être décodées avant le dessin.
+      var chain = Promise.all(Array.prototype.map.call(stage.querySelectorAll("img"), function (im) { return im.decode(); })).then(function () {
+        pages.forEach(function (p, i) {
           if (i > 0) pdf.addPage("a4", "portrait");
-          pdf.addImage(canvas.toDataURL("image/jpeg", 0.95), "JPEG", 0, 0, 210, 297);
-          canvas.width = canvas.height = 0;
+          drawPage(pdf, p);
         });
       });
       return chain.then(function () {
