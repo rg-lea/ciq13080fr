@@ -572,6 +572,18 @@
 
     .site-footer__logo{ width:220px; }
   }
+
+  .gallery__item{ margin:0; }
+  .trait-card{ overflow:hidden; }
+  .trait-card__photo{ display:block; width:calc(100% + 64px); max-width:none; height:210px; margin:-34px -32px 26px; object-fit:cover; border-radius:11px 11px 0 0; }
+  @media (max-width:600px){ .trait-card__photo{ width:calc(100% + 2 * 24px); margin:-28px -24px 22px; } }
+
+  /* Photo du village (photothèque lynx) sous un voile marine */
+  .cta-band{
+    background:
+      linear-gradient(90deg, rgba(23,27,65,.93) 0%, rgba(36,46,99,.80) 55%, rgba(36,46,99,.62) 100%),
+      url('https://lynx.13080.fr/upload/2026/02/28/20260228210608-d75900e0.webp') center 62% / cover no-repeat var(--navy);
+  }
 </style>
 </head>
 <body>
@@ -634,7 +646,7 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </div>
-      <img src="https://actus.13080.fr/wp-content/uploads/2026/08/image-4.png" alt="Adhérents du CIQ Luynes en action réunis en salle" class="about__photo">
+      <img src="https://lynx.13080.fr/upload/2026/11/29/20261129004552-2fab5f0b.webp" alt="Présentation du dossier de la halte ferroviaire en assemblée générale du CIQ Luynes en action" class="about__photo" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
@@ -650,10 +662,12 @@
     </div>
     <div class="traits__grid">
       <div class="trait-card">
+        <img src="https://lynx.13080.fr/upload/2026/03/01/20260301145316-4b8ba6c3.webp" alt="Habitants réunis salle Albertin pour la réunion sur la circulation routière" class="trait-card__photo" loading="lazy" decoding="async">
         <h3>Un CIQ indépendant</h3>
         <p>Le CIQ Luynes en action n'est subventionné par aucune collectivité. Son financement repose exclusivement sur les adhésions de ses membres, ce qui lui garantit une totale liberté de parole face aux décideurs.</p>
       </div>
       <div class="trait-card">
+        <img src="https://lynx.13080.fr/upload/2026/02/28/20260228210608-3c96886b.webp" alt="Vue aérienne du village de Luynes et de la voie ferrée" class="trait-card__photo" loading="lazy" decoding="async">
         <h3>Une portée générale</h3>
         <p>Le CIQ Luynes en action couvre l'ensemble des problématiques du village de Luynes, de la voirie aux petits tracas du quotidien.</p>
       </div>
@@ -711,6 +725,27 @@
         <figcaption class="gallery__caption">
           <span class="gallery__caption-date">Mars 2025</span>
           <span class="gallery__caption-text">Opération de protection de l'environnement « Chasse aux mégots »</span>
+        </figcaption>
+      </figure>
+      <figure class="gallery__item">
+        <img src="https://lynx.13080.fr/upload/2026/11/18/20261118105624-ecef7082.webp" alt="Public nombreux à la réunion publique de la Commune, salle Ughetti" loading="lazy" decoding="async">
+        <figcaption class="gallery__caption">
+          <span class="gallery__caption-date">Mai 2025</span>
+          <span class="gallery__caption-text">Réunion publique de la Commune, salle Ughetti</span>
+        </figcaption>
+      </figure>
+      <figure class="gallery__item">
+        <img src="https://lynx.13080.fr/upload/2026/11/15/20261115230024-06b9d079.webp" alt="Interview par Ici Provence à l'espace Ughetti" loading="lazy" decoding="async">
+        <figcaption class="gallery__caption">
+          <span class="gallery__caption-date">Sept. 2026</span>
+          <span class="gallery__caption-text">Interview par Ici Provence sur la propreté de l'espace Ughetti</span>
+        </figcaption>
+      </figure>
+      <figure class="gallery__item">
+        <img src="https://lynx.13080.fr/upload/2026/11/29/20261129004552-6d68aecc.webp" alt="Adhérents à l'assemblée générale du CIQ Luynes en action" loading="lazy" decoding="async">
+        <figcaption class="gallery__caption">
+          <span class="gallery__caption-date">Nov. 2026</span>
+          <span class="gallery__caption-text">Assemblée générale ordinaire du CIQ</span>
         </figcaption>
       </figure>
     </div>

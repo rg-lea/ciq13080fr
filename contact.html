@@ -672,6 +672,21 @@
 
     .site-footer__logo{ width:220px; }
   }
+
+  .contact-hero{ display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+  .contact-hero .section-head{ margin-bottom:0; }
+  .contact-hero__photo{ width:100%; height:340px; object-fit:cover; border-radius:16px; display:block; }
+  .press-card__photo{ width:240px; height:200px; object-fit:cover; object-position:center 35%; border-radius:12px; display:block; }
+  .press-card .press-card__body{ flex:1 1 320px; }
+  @media (max-width:900px){ .contact-hero{ grid-template-columns:1fr; gap:32px; } .contact-hero__photo{ height:260px; } }
+  @media (max-width:600px){ .press-card__photo{ width:100%; } .press-card .press-card__body{ flex:0 1 auto; } }
+
+  /* Photo du village (photothèque lynx) sous un voile marine */
+  .cta-band{
+    background:
+      linear-gradient(90deg, rgba(23,27,65,.93) 0%, rgba(36,46,99,.80) 55%, rgba(36,46,99,.62) 100%),
+      url('https://lynx.13080.fr/upload/2026/02/28/20260228210608-d75900e0.webp') center 62% / cover no-repeat var(--navy);
+  }
 </style>
 </head>
 <body>
@@ -715,10 +730,13 @@
      ========================================================= -->
 <section>
   <div class="wrap">
+    <div class="contact-hero">
     <div class="section-head section-head--lead">
       <span class="eyebrow">Nous contacter</span>
       <h1>Une question, une idée, un souci dans le village ?</h1>
       <p>N'hésitez pas à nous contacter, nous sommes à votre disposition pour toute demande. Par téléphone, par courriel, via WhatsApp, ou via notre espace presse, notre équipe vous répond.</p>
+    </div>
+      <img src="https://lynx.13080.fr/upload/2026/02/28/20260228210623-ad4e2cdf.webp" alt="Échanges avec les habitants au stand de l'association, forum des associations de Luynes" class="contact-hero__photo" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
@@ -872,6 +890,7 @@
     </div>
 
     <div class="press-card">
+      <img src="https://lynx.13080.fr/upload/2026/11/18/20261118105621-0b473b97.webp" alt="Interview par des journalistes de radio devant la mairie annexe de Luynes" class="press-card__photo" loading="lazy" decoding="async">
       <div class="press-card__body">
         <h3 style="font-size:1.15rem; margin-bottom:4px;">Vous êtes journaliste ?</h3>
         <p style="color:var(--navy-muted-on-white); margin-top:6px;">Retrouvez toutes nos ressources presse dans notre centre de publication.</p>

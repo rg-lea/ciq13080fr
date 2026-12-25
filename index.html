@@ -483,6 +483,23 @@
     .annonce__actions > *{ flex:1 1 100%; }
   }
 
+
+  /* Galerie « Sur le terrain » */
+  .gallery__grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:28px 22px; }
+  .gallery__item{ display:block; margin:0; }
+  .gallery__item img{ width:100%; height:230px; object-fit:cover; border-radius:14px; display:block; }
+  .gallery__caption{ display:flex; align-items:baseline; gap:8px; margin-top:12px; }
+  .gallery__caption-date{ font-size:12.5px; font-weight:600; color:var(--gold-dark); white-space:nowrap; }
+  .gallery__caption-text{ font-size:14px; color:var(--navy-muted-on-white); line-height:1.4; }
+  @media (max-width:900px){ .gallery__grid{ grid-template-columns:repeat(2, 1fr); } }
+  @media (max-width:600px){ .gallery__grid{ grid-template-columns:1fr; } }
+
+  /* Photo du village (photothèque lynx) sous un voile marine */
+  .cta-band{
+    background:
+      linear-gradient(90deg, rgba(23,27,65,.93) 0%, rgba(36,46,99,.80) 55%, rgba(36,46,99,.62) 100%),
+      url('https://lynx.13080.fr/upload/2026/02/28/20260228210608-d75900e0.webp') center 62% / cover no-repeat var(--navy);
+  }
 </style>
 </head>
 <body>
@@ -548,7 +565,67 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
     </div>
-    <img src="https://actus.13080.fr/wp-content/uploads/2026/08/image-4.png" alt="Adhérents du CIQ Luynes en action réunis en salle" class="about__photo">
+    <img src="https://lynx.13080.fr/upload/2026/03/01/20260301145316-47653ebd.webp" alt="Réunion sur la circulation routière à Luynes, salle Albertin" class="about__photo" loading="lazy" decoding="async">
+  </div>
+</section>
+
+<!-- =========================================================
+     SUR LE TERRAIN - photos appelées par leur lien lynx.13080.fr
+     ========================================================= -->
+<section class="section--alt">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Sur le terrain, toute l'année</h2>
+      <p>Réunions, rencontres, opérations de propreté : quelques moments de la vie du CIQ et du village.</p>
+    </div>
+    <div class="gallery__grid">
+      <figure class="gallery__item">
+        <img src="https://lynx.13080.fr/upload/2026/11/15/20261115185735-c47c2c25.webp" alt="Habitants et représentants d'associations assis au conseil de quartier de Luynes" loading="lazy" decoding="async">
+        <figcaption class="gallery__caption">
+          <span class="gallery__caption-date">Nov. 2026</span>
+          <span class="gallery__caption-text">Conseil de quartier de Luynes</span>
+        </figcaption>
+      </figure>
+      <figure class="gallery__item">
+        <img src="https://lynx.13080.fr/upload/2026/11/17/20261117235805-aeaff2d6.webp" alt="Représentants des CIQ devant l'Arena du Pays d'Aix" loading="lazy" decoding="async">
+        <figcaption class="gallery__caption">
+          <span class="gallery__caption-date">Déc. 2025</span>
+          <span class="gallery__caption-text">Rencontre avec la direction de l'Arena du Pays d'Aix</span>
+        </figcaption>
+      </figure>
+      <figure class="gallery__item">
+        <img src="https://lynx.13080.fr/upload/2026/11/17/20261117235822-708db9e7.webp" alt="Bénévoles en gilet orange ramassant des déchets le long d'une route à Luynes" loading="lazy" decoding="async">
+        <figcaption class="gallery__caption">
+          <span class="gallery__caption-date">Avr. 2025</span>
+          <span class="gallery__caption-text">Opération de ramassage « Nettoyons le Sud »</span>
+        </figcaption>
+      </figure>
+      <figure class="gallery__item">
+        <img src="https://lynx.13080.fr/upload/2026/02/28/20260228210538-869d45bc.webp" alt="Bouteille remplie de mégots ramassés, sur le stand de l'association" loading="lazy" decoding="async">
+        <figcaption class="gallery__caption">
+          <span class="gallery__caption-date">Mars 2025</span>
+          <span class="gallery__caption-text">Collecte de mégots dans le village</span>
+        </figcaption>
+      </figure>
+      <figure class="gallery__item">
+        <img src="https://lynx.13080.fr/upload/2026/02/28/20260228210600-b7b14b0a.webp" alt="Visiteurs devant les stands du forum des associations de Luynes, sous les platanes" loading="lazy" decoding="async">
+        <figcaption class="gallery__caption">
+          <span class="gallery__caption-date">Sept. 2024</span>
+          <span class="gallery__caption-text">Forum des associations de Luynes</span>
+        </figcaption>
+      </figure>
+      <figure class="gallery__item">
+        <img src="https://lynx.13080.fr/upload/2026/02/28/20260228210609-8201c975.webp" alt="Train régional traversant Luynes entre deux talus" loading="lazy" decoding="async">
+        <figcaption class="gallery__caption">
+          <span class="gallery__caption-date">Juin 2023</span>
+          <span class="gallery__caption-text">Passage d'un TER à Luynes, où nous demandons une halte ferroviaire</span>
+        </figcaption>
+      </figure>
+    </div>
+    <a class="link-more" href="https://ciq.13080.fr/moyens/">
+      Découvrir nos moyens d'action
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
   </div>
 </section>
 
